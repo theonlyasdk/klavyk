@@ -1,0 +1,5444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Klavyk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  :root {
+    --blue-bar: #06B6D4;
+    --blue-edge: #22D3EE;
+    --blue-btn: #2A3036;
+    --blue-btn-hover: #353C44;
+    --blue-active: #0891B2;
+    --green-prog: #06B6D4;
+    --prog-bg: #26292E;
+    --fall-bg: #2B2E33;
+    --panel-bg: #22252A;
+    --panel-border: #3B4048;
+    --text-main: #F2F4F7;
+    --text-muted: #9AA3AE;
+  }
+
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--fall-bg);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    touch-action: none;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* === START SCREEN === */
+  #start-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fall-bg);
+  }
+
+  .start-header {
+    height: 5.5vh;
+    min-height: 40px;
+    max-height: 48px;
+    background: linear-gradient(180deg, #353C44 0%, #24292F 48%, #1A1E23 52%, #21262C 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .start-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    gap: 20px;
+    overflow-y: auto;
+  }
+
+  .drop-zone {
+    width: 100%;
+    max-width: 520px;
+    min-height: 160px;
+    border: 2px dashed rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(64, 70, 78, 0.55) 0%, rgba(30, 33, 38, 0.78) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 28px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 24px;
+    text-align: center;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .drop-zone:hover, .drop-zone.drag-over {
+    border-color: #22D3EE;
+    background: linear-gradient(180deg, rgba(22, 78, 99, 0.52) 0%, rgba(20, 34, 42, 0.82) 100%);
+  }
+
+  .drop-zone-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .drop-zone-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .start-error {
+    color: #F26A6A;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 18px;
+    text-align: center;
+  }
+
+  .demo-btn {
+    width: 100%;
+    max-width: 520px;
+    min-height: 44px;
+    background: linear-gradient(180deg, #22D3EE 0%, #0891B2 46%, #0E7490 50%, #0891B2 100%);
+    border: none;
+    border-radius: 7px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.32);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .demo-btn:hover {
+    background: linear-gradient(180deg, #67E8F9 0%, #06B6D4 46%, #0891B2 50%, #06B6D4 100%);
+  }
+
+  .demo-btn:active {
+    background: linear-gradient(180deg, #0E7490 0%, #0891B2 55%, #06B6D4 100%);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.48);
+    transform: translateY(1px);
+  }
+
+  .recent-section {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .recent-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  .recent-item {
+    min-height: 40px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: none;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 12px;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recent-item:hover {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.28) 0%, rgba(8, 145, 178, 0.20) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .recent-item:active {
+    background: rgba(0, 0, 0, 0.28);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    transform: translateY(1px);
+  }
+
+  /* === PLAYER SCREEN === */
+  #player-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .top-bar {
+    height: 5.5vh;
+    min-height: 40px;
+    max-height: 48px;
+    background: linear-gradient(180deg, #353C44 0%, #24292F 48%, #1A1E23 52%, #21262C 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .bar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bar-text-btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(0, 0, 0, 0.14) 52%, rgba(0, 0, 0, 0.06) 100%);
+    border: none;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    min-height: 32px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bar-text-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(0, 0, 0, 0.10) 52%, rgba(0, 0, 0, 0.04) 100%);
+  }
+
+  .bar-text-btn:active {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.14) 55%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    transform: translateY(1px);
+  }
+
+  .bar-icon-btn {
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #FFFFFF;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.08s, transform 0.06s;
+  }
+
+  .bar-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .bar-icon-btn.active {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.45) 0%, rgba(6, 182, 212, 0.35) 50%, rgba(8, 145, 178, 0.52) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.48);
+  }
+
+  .bar-icon-btn:active {
+    background: rgba(0, 0, 0, 0.24);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+    transform: translateY(1px);
+  }
+
+  .tempo-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    line-height: 1.15;
+    color: #FFFFFF;
+  }
+
+  .tempo-pct {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tempo-bpm {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.92;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-wrap {
+    height: 3.4vh;
+    min-height: 22px;
+    max-height: 28px;
+    width: 100%;
+    position: relative;
+    background: var(--prog-bg);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  #progress-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stage-wrap {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    background: var(--fall-bg);
+    overflow: hidden;
+  }
+
+  #notes-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .keyboard-wrap {
+    height: 25vh;
+    min-height: 90px;
+    width: 100%;
+    position: relative;
+    flex-shrink: 0;
+    background: #1A1A1A;
+  }
+
+  #keyboard-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* === POPOVERS & DIALOGS === */
+  .floating-panel {
+    position: fixed;
+    z-index: 40;
+    background: linear-gradient(180deg, rgba(64, 70, 78, 0.80) 0%, rgba(30, 33, 38, 0.88) 46%, rgba(20, 22, 26, 0.94) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 12px 30px rgba(0, 0, 0, 0.52);
+    color: var(--text-main);
+    padding: 10px;
+  }
+
+  .zoom-panel {
+    width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+
+  .zoom-val {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .zoom-slider-wrap {
+    height: 130px;
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #zoom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 120px;
+    height: 5px;
+    transform: rotate(-90deg);
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22D3EE 0%, #0891B2 var(--pct, 33%), rgba(0, 0, 0, 0.48) var(--pct, 33%));
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    outline: none;
+  }
+
+  #zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #A5F3FC 45%, #0891B2 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    border: none;
+    cursor: pointer;
+  }
+
+  #zoom-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #A5F3FC 45%, #0891B2 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    border: none;
+    cursor: pointer;
+  }
+
+  .track-panel {
+    width: min(460px, calc(100vw - 20px));
+    max-height: 68vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+
+  .track-panel::-webkit-scrollbar {
+    width: 7px;
+  }
+  .track-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 99px;
+    margin: 6px 0;
+  }
+  .track-panel::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14));
+    border-radius: 99px;
+  }
+  .track-panel::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #22D3EE, #0891B2);
+  }
+  .track-panel::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .track-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 6px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.035);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .track-top, .track-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .track-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .track-ctrl-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+
+  .track-ctrl .track-vol {
+    width: 100%;
+    min-width: 48px;
+    flex: 1;
+  }
+
+  /* Key drop preview widget */
+  .kd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+
+  .kd-carousel {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    height: 118px;
+    flex-shrink: 0;
+  }
+
+  .kd-card {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    background: #16191E;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .kd-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .kd-label {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 99px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(20, 24, 29, 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .kd-label:hover {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.48) 0%, rgba(8, 145, 178, 0.56) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.45);
+  }
+
+  .kd-label:active {
+    filter: brightness(0.82);
+    transform: translateY(1px);
+  }
+
+  .kd-nav {
+    width: 40px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #353C44 0%, #24292F 48%, #1C2025 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .kd-nav:hover {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.45) 0%, rgba(8, 145, 178, 0.55) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.4);
+  }
+
+  .kd-nav:active {
+    filter: brightness(0.8);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    transform: translateY(1px);
+  }
+
+  .color-chip {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .track-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: none;
+    border-radius: 5px;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .track-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+
+  .track-btn.on {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.50) 0%, rgba(6, 182, 212, 0.40) 50%, rgba(8, 145, 178, 0.58) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.42);
+  }
+
+  .track-btn.muted {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, rgba(242, 106, 106, 0.65) 0%, rgba(200, 64, 64, 0.65) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  }
+
+  .track-vol {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 68px;
+    height: 5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #22D3EE 0%, #0891B2 var(--pct, 50%), rgba(0, 0, 0, 0.48) var(--pct, 50%));
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    flex-shrink: 0;
+    outline: none;
+  }
+
+  .track-vol::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #A5F3FC 45%, #0891B2 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.08s;
+  }
+
+  .track-vol::-webkit-slider-thumb:hover {
+    transform: scale(1.14);
+  }
+
+  .track-vol::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #A5F3FC 45%, #0891B2 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    border: none;
+    cursor: pointer;
+  }
+
+  dialog#help-dialog {
+    background: var(--panel-bg);
+    color: var(--text-main);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    max-width: 440px;
+    width: calc(100vw - 32px);
+    margin: auto;
+  }
+
+  dialog#help-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .help-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .help-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .help-close {
+    background: #333;
+    border: none;
+    border-radius: 4px;
+    color: #FFF;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shortcut-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    font-size: 13px;
+    align-items: center;
+  }
+
+    .kbd {
+      background: #333333;
+      border: 1px solid #4A4A4A;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+  .drop-effect-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 2px 8px 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .drop-effect-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .drop-effect-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .drop-effect-btn, .aero-dd-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 5px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .drop-effect-btn:hover, .aero-dd-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .drop-effect-btn.on {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.50) 0%, rgba(6, 182, 212, 0.40) 50%, rgba(8, 145, 178, 0.58) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.42);
+  }
+
+  .track-btn:active, .drop-effect-btn:active:not(:disabled), .aero-dd-btn:active:not(:disabled), .help-close:active {
+    filter: brightness(0.82);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.52);
+    transform: translateY(1px);
+  }
+
+  .drop-effect-btn:disabled, .aero-dd-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .aero-menu {
+    position: fixed;
+    z-index: 60;
+    min-width: 140px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 5px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(58, 64, 72, 0.92) 0%, rgba(26, 29, 34, 0.96) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 28px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .aero-menu::-webkit-scrollbar {
+    width: 6px;
+  }
+  .aero-menu::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 99px;
+  }
+  .aero-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 99px;
+  }
+
+  .aero-menu-item {
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .aero-menu-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .aero-menu-item.on {
+    color: #FFFFFF;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.50) 0%, rgba(8, 145, 178, 0.58) 100%);
+    box-shadow: inset 0 1px 0 rgba(165, 243, 252, 0.42);
+  }
+
+  @media (max-width: 720px) {
+    .bar-icon-btn, .bar-text-btn, .track-btn {
+      min-width: 40px;
+      min-height: 40px;
+    }
+    .top-bar {
+      padding: 0 4px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .bar-group {
+      gap: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- === START SCREEN === -->
+<div id="start-screen">
+  <div class="start-header">Klavyk</div>
+  <div class="start-body">
+    <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Open MIDI file">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <div class="drop-zone-title">Drop a .mid or .midi file here, or click to browse</div>
+      <div class="drop-zone-sub">Standard MIDI Format 0 and 1</div>
+      <input id="file-input" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" class="hidden">
+    </div>
+
+    <div id="start-error" class="start-error"></div>
+
+    <button id="demo-btn" class="demo-btn" type="button">
+      <span>Bach — Prelude in C major, BWV 846 (16 bars)</span>
+      <span>Open</span>
+    </button>
+
+    <div id="recent-section" class="recent-section hidden">
+      <div class="recent-label">Recent Files</div>
+      <div id="recent-list" class="recent-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- === PLAYER SCREEN === -->
+<div id="player-screen" class="hidden">
+  <div class="top-bar">
+    <div class="bar-group">
+      <button id="btn-back" class="bar-text-btn" type="button">Back</button>
+      <button id="btn-help" class="bar-text-btn" type="button">Help</button>
+    </div>
+
+    <div class="bar-group">
+      <button id="btn-play" class="bar-icon-btn" type="button" aria-label="Play or Pause">
+        <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+        <svg id="icon-pause" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="4" width="4" height="16"/>
+          <rect x="14" y="4" width="4" height="16"/>
+        </svg>
+      </button>
+      <button id="btn-prev" class="bar-icon-btn" type="button" aria-label="Previous marker or restart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="19 20 9 12 19 4 19 20"/>
+          <line x1="5" y1="19" x2="5" y2="5"/>
+        </svg>
+      </button>
+      <button id="btn-next" class="bar-icon-btn" type="button" aria-label="Next marker">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"/>
+          <line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+      </button>
+      <button id="btn-tempo-down" class="bar-icon-btn" type="button" aria-label="Decrease tempo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+      <div class="tempo-readout">
+        <span id="tempo-pct" class="tempo-pct">100%</span>
+        <span id="tempo-bpm" class="tempo-bpm">120 BPM</span>
+      </div>
+      <button id="btn-tempo-up" class="bar-icon-btn" type="button" aria-label="Increase tempo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="bar-group">
+      <button id="btn-metro" class="bar-icon-btn" type="button" aria-label="Toggle metronome">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 20h12L15 4H9L6 20z"/>
+          <line x1="12" y1="17" x2="17" y2="7"/>
+        </svg>
+      </button>
+      <button id="btn-zoom" class="bar-icon-btn" type="button" aria-label="Fall speed zoom">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button id="btn-tracks" class="bar-icon-btn" type="button" aria-label="Track and colour menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="3"/>
+          <line x1="9" y1="9" x2="15" y2="9"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+      </button>
+      <button id="btn-marker" class="bar-icon-btn" type="button" aria-label="Add marker">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+          <circle cx="12" cy="11" r="2"/>
+        </svg>
+      </button>
+      <button id="btn-practice" class="bar-icon-btn" type="button" aria-label="Practice mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 11V6a2 2 0 0 0-4 0v4"/>
+          <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+          <path d="M10 10.5V6a2 2 0 0 0-4 0v8"/>
+          <path d="M18 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2a8 8 0 0 1-6.5-3.3L3.7 15a2 2 0 0 1 3-2.6L8 13.5"/>
+        </svg>
+      </button>
+      <button id="btn-fullscreen" class="bar-icon-btn" type="button" aria-label="Fullscreen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/>
+          <line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="progress-wrap" class="progress-wrap">
+    <canvas id="progress-canvas"></canvas>
+  </div>
+
+  <div id="stage-wrap" class="stage-wrap">
+    <canvas id="notes-canvas"></canvas>
+    <canvas id="fx-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  </div>
+
+  <div id="keyboard-wrap" class="keyboard-wrap">
+    <canvas id="keyboard-canvas"></canvas>
+  </div>
+</div>
+
+<!-- === FLOATING PANELS === -->
+<div id="zoom-panel" class="floating-panel zoom-panel hidden" role="region" aria-label="Fall speed">
+  <span id="zoom-val" class="zoom-val">100%</span>
+  <div class="zoom-slider-wrap">
+    <input id="zoom-slider" type="range" min="40" max="220" step="5" value="100" orient="vertical" aria-label="Fall speed">
+  </div>
+</div>
+
+<div id="track-panel" class="floating-panel track-panel hidden" role="region" aria-label="Tracks"></div>
+
+<!-- === HELP DIALOG === -->
+<dialog id="help-dialog" closedby="any" aria-labelledby="help-title">
+  <div class="help-header">
+    <span id="help-title" class="help-title">Keyboard Shortcuts</span>
+    <button id="help-close" class="help-close" type="button" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="shortcut-list">
+    <span class="kbd">Space</span><span>Play / Pause</span>
+    <span class="kbd">Left / Right</span><span>Seek 2 seconds</span>
+    <span class="kbd">Up / Down</span><span>Change fall speed (zoom)</span>
+    <span class="kbd">Home</span><span>Restart song</span>
+    <span class="kbd">M</span><span>Toggle metronome</span>
+    <span class="kbd">F11 / Shift+F</span><span>Toggle fullscreen</span>
+    <span class="kbd">A - L, ; '</span><span>Play white keys</span>
+    <span class="kbd">W E T Y U O P</span><span>Play black keys</span>
+    <span class="kbd">Z / X</span><span>Shift keyboard octave down / up</span>
+    <span class="kbd">Scroll / Drag</span><span>Scrub timeline</span>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  // === CONSTANTS & PALETTE ===
+  const TRACK_PALETTE = [
+    '#A6D96A', // light green
+    '#F59A2B', // orange
+    '#F9CB8A', // peach
+    '#C7A0D9', // lavender
+    '#F26A6A', // salmon red
+    '#5B9BD5', // blue
+    '#9DC8EE', // light blue
+    '#8E7FA8'  // grey-violet
+  ];
+  const USER_KEY_COLOR = '#22D3EE';
+  const NOTE_LOOKAHEAD_BASE = 3.5; // seconds visible at 100% zoom
+  const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  const SCALE_DEFS = {
+    major:         { label: 'Major',          steps: [0, 2, 4, 5, 7, 9, 11] },
+    minor:         { label: 'Natural Minor',  steps: [0, 2, 3, 5, 7, 8, 10] },
+    harmonicMinor: { label: 'Harmonic Minor', steps: [0, 2, 3, 5, 7, 8, 11] },
+    pentMaj:       { label: 'Pentatonic Maj', steps: [0, 2, 4, 7, 9] },
+    pentMin:       { label: 'Pentatonic Min', steps: [0, 3, 5, 7, 10] },
+    blues:         { label: 'Blues',          steps: [0, 3, 5, 6, 7, 10] },
+    dorian:        { label: 'Dorian',         steps: [0, 2, 3, 5, 7, 9, 10] },
+    mixolydian:    { label: 'Mixolydian',     steps: [0, 2, 4, 5, 7, 9, 10] }
+  };
+
+  function isPitchInScale(midi) {
+    if (state.scaleRoot < 0) return true;
+    const def = SCALE_DEFS[state.scaleType];
+    if (!def) return true;
+    const semi = ((midi % 12) - state.scaleRoot + 12) % 12;
+    return def.steps.includes(semi);
+  }
+  const WHITE_SEMITONES = new Set([0, 2, 4, 5, 7, 9, 11]);
+  const BLACK_SEMITONES = new Set([1, 3, 6, 8, 10]);
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function adjustHex(hex, factor) {
+    const [r, g, b] = hexToRgb(hex);
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+    const nr = clamp(r * factor);
+    const ng = clamp(g * factor);
+    const nb = clamp(b * factor);
+    return `rgb(${nr},${ng},${nb})`;
+  }
+
+  function lightenHex(hex, amt) {
+    const [r, g, b] = hexToRgb(hex);
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+    return `rgb(${clamp(r + (255 - r) * amt)},${clamp(g + (255 - g) * amt)},${clamp(b + (255 - b) * amt)})`;
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const rem = s - m * 60;
+    const whole = Math.floor(rem);
+    const tenth = Math.floor((rem - whole) * 10);
+    return `${m}:${whole < 10 ? '0' : ''}${whole}.${tenth}`;
+  }
+
+  // === MIDI PARSER ===
+  const SHARP_MAJOR = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
+  const FLAT_MAJOR  = ['C', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb'];
+  const SHARP_MINOR = ['A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'];
+  const FLAT_MINOR  = ['A', 'D', 'G', 'C', 'F', 'Bb', 'Eb', 'Ab'];
+
+  function formatKeySig(sf, mi) {
+    // sf is signed int8 (-7..7), mi is 0 (major) or 1 (minor)
+    const signedSf = sf > 127 ? sf - 256 : sf;
+    if (signedSf < -7 || signedSf > 7) return '';
+    if (mi === 1) {
+      const root = signedSf >= 0 ? SHARP_MINOR[signedSf] : FLAT_MINOR[-signedSf];
+      return `${root} minor`;
+    }
+    const root = signedSf >= 0 ? SHARP_MAJOR[signedSf] : FLAT_MAJOR[-signedSf];
+    return `${root} major`;
+  }
+
+  function parseMidi(bytes) {
+    const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    const len = data.length;
+    let pos = 0;
+
+    function readU32() {
+      if (pos + 4 > len) throw new Error('Unexpected end of MIDI file.');
+      const v = ((data[pos] << 24) | (data[pos + 1] << 16) | (data[pos + 2] << 8) | data[pos + 3]) >>> 0;
+      pos += 4;
+      return v;
+    }
+
+    function readU16() {
+      if (pos + 2 > len) throw new Error('Unexpected end of MIDI file.');
+      const v = (data[pos] << 8) | data[pos + 1];
+      pos += 2;
+      return v;
+    }
+
+    function readStr(n) {
+      if (pos + n > len) throw new Error('Unexpected end of MIDI file.');
+      let s = '';
+      for (let i = 0; i < n; i++) s += String.fromCharCode(data[pos + i]);
+      pos += n;
+      return s;
+    }
+
+    function readVLQ(end) {
+      let val = 0;
+      let count = 0;
+      while (pos < end) {
+        const b = data[pos++];
+        val = (val << 7) | (b & 0x7F);
+        count++;
+        if ((b & 0x80) === 0) return val;
+        if (count > 4) throw new Error('Malformed variable-length quantity.');
+      }
+      throw new Error('Truncated variable-length quantity.');
+    }
+
+    if (len < 14 || readStr(4) !== 'MThd') {
+      throw new Error('Invalid MIDI header (missing MThd).');
+    }
+    const headerLen = readU32();
+    if (headerLen < 6) throw new Error('Invalid MIDI header length.');
+    const format = readU16();
+    if (format > 2) throw new Error(`Unsupported MIDI format ${format}.`);
+    const numTracks = readU16();
+    const division = readU16();
+    if (division & 0x8000) {
+      throw new Error('SMPTE timecode MIDI files are not supported.');
+    }
+    const ppqn = division || 480;
+    pos = 8 + headerLen;
+
+    const tempoEvents = [];
+    const timeSigEvents = [];
+    let keySignature = '';
+    const rawTracks = [];
+
+    for (let t = 0; t < numTracks; t++) {
+      if (pos + 8 > len) break;
+      const chunkId = readStr(4);
+      const chunkLen = readU32();
+      const chunkEnd = Math.min(len, pos + chunkLen);
+      if (chunkId !== 'MTrk') {
+        pos = chunkEnd;
+        continue;
+      }
+
+      let tick = 0;
+      let runningStatus = 0;
+      let trackName = '';
+      let program = 0;
+      const openNotes = new Map(); // key: (ch << 8) | pitch -> stack of { startTick, velocity, channel }
+      const notes = [];
+      const sustainEvents = [];
+
+      while (pos < chunkEnd) {
+        const delta = readVLQ(chunkEnd);
+        tick += delta;
+        if (pos >= chunkEnd) break;
+
+        let status = data[pos];
+        if (status < 0x80) {
+          if (runningStatus === 0) throw new Error('Invalid running status.');
+          status = runningStatus;
+        } else {
+          pos++;
+          if (status < 0xF0) runningStatus = status;
+        }
+
+        if (status === 0xFF) {
+          if (pos >= chunkEnd) break;
+          const metaType = data[pos++];
+          const metaLen = readVLQ(chunkEnd);
+          const metaStart = pos;
+          const metaEnd = Math.min(chunkEnd, pos + metaLen);
+
+          if (metaType === 0x51 && metaLen >= 3) {
+            const usPerBeat = (data[metaStart] << 16) | (data[metaStart + 1] << 8) | data[metaStart + 2];
+            if (usPerBeat > 0) tempoEvents.push({ tick, usPerBeat });
+          } else if (metaType === 0x58 && metaLen >= 2) {
+            const num = data[metaStart];
+            const den = 1 << data[metaStart + 1];
+            if (num > 0 && den > 0) timeSigEvents.push({ tick, num, den });
+          } else if (metaType === 0x59 && metaLen >= 2 && !keySignature) {
+            keySignature = formatKeySig(data[metaStart], data[metaStart + 1]);
+          } else if (metaType === 0x03 && !trackName) {
+            let s = '';
+            for (let i = metaStart; i < metaEnd; i++) {
+              const c = data[i];
+              if (c >= 32 && c < 127) s += String.fromCharCode(c);
+            }
+            trackName = s.trim();
+          } else if (metaType === 0x2F) {
+            pos = chunkEnd;
+            break;
+          }
+          pos = metaEnd;
+        } else if (status === 0xF0 || status === 0xF7) {
+          const syxLen = readVLQ(chunkEnd);
+          pos = Math.min(chunkEnd, pos + syxLen);
+        } else {
+          const type = status & 0xF0;
+          const ch = status & 0x0F;
+          const d1 = pos < chunkEnd ? data[pos++] : 0;
+          let d2 = 0;
+          if (type !== 0xC0 && type !== 0xD0) {
+            d2 = pos < chunkEnd ? data[pos++] : 0;
+          }
+
+          // Ignore channel 10 (percussion, 0-indexed 9)
+          if (ch === 9) continue;
+
+          if (type === 0x90 && d2 > 0) {
+            const key = (ch << 8) | d1;
+            let list = openNotes.get(key);
+            if (!list) {
+              list = [];
+              openNotes.set(key, list);
+            }
+            list.push({ startTick: tick, velocity: d2, channel: ch });
+          } else if (type === 0x80 || (type === 0x90 && d2 === 0)) {
+            const key = (ch << 8) | d1;
+            const list = openNotes.get(key);
+            if (list && list.length > 0) {
+              const n = list.shift();
+              notes.push({
+                pitch: d1,
+                velocity: n.velocity / 127,
+                channel: n.channel,
+                startTick: n.startTick,
+                endTick: Math.max(n.startTick + 1, tick)
+              });
+            }
+          } else if (type === 0xB0 && d1 === 64) {
+            sustainEvents.push({ tick, channel: ch, down: d2 >= 64 });
+          } else if (type === 0xC0) {
+            program = d1;
+          }
+        }
+      }
+
+      // Close any dangling notes at track end
+      for (const [key, list] of openNotes.entries()) {
+        const pitch = key & 0xFF;
+        for (const n of list) {
+          notes.push({
+            pitch,
+            velocity: n.velocity / 127,
+            channel: n.channel,
+            startTick: n.startTick,
+            endTick: Math.max(n.startTick + ppqn / 2, tick)
+          });
+        }
+      }
+
+      if (notes.length > 0) {
+        rawTracks.push({
+          name: trackName || `Track ${rawTracks.length + 1}`,
+          program,
+          notes,
+          sustainEvents
+        });
+      }
+      pos = chunkEnd;
+    }
+
+    if (rawTracks.length === 0) {
+      throw new Error('No playable notes found in this MIDI file.');
+    }
+
+    // Build tempo map sorted by tick
+    tempoEvents.sort((a, b) => a.tick - b.tick);
+    const tempoMap = [];
+    if (tempoEvents.length === 0 || tempoEvents[0].tick > 0) {
+      tempoMap.push({ tick: 0, usPerBeat: 500000, sec: 0 });
+    }
+    for (const ev of tempoEvents) {
+      if (tempoMap.length > 0 && tempoMap[tempoMap.length - 1].tick === ev.tick) {
+        tempoMap[tempoMap.length - 1].usPerBeat = ev.usPerBeat;
+      } else {
+        const prev = tempoMap[tempoMap.length - 1];
+        const sec = prev
+          ? prev.sec + ((ev.tick - prev.tick) / ppqn) * (prev.usPerBeat / 1e6)
+          : 0;
+        tempoMap.push({ tick: ev.tick, usPerBeat: ev.usPerBeat, sec });
+      }
+    }
+
+    function tickToSec(targetTick) {
+      let lo = 0;
+      let hi = tempoMap.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (tempoMap[mid].tick <= targetTick) lo = mid;
+        else hi = mid - 1;
+      }
+      const seg = tempoMap[lo];
+      return seg.sec + ((targetTick - seg.tick) / ppqn) * (seg.usPerBeat / 1e6);
+    }
+
+    // Time signature map
+    timeSigEvents.sort((a, b) => a.tick - b.tick);
+    const timeSigs = [];
+    if (timeSigEvents.length === 0 || timeSigEvents[0].tick > 0) {
+      timeSigs.push({ tick: 0, num: 4, den: 4 });
+    }
+    for (const ts of timeSigEvents) {
+      if (timeSigs.length > 0 && timeSigs[timeSigs.length - 1].tick === ts.tick) {
+        timeSigs[timeSigs.length - 1] = ts;
+      } else {
+        timeSigs.push(ts);
+      }
+    }
+
+    // Convert notes & sustain to seconds
+    let minPitch = 127;
+    let maxPitch = 0;
+    let maxEnd = 0;
+    let maxDuration = 0;
+    let maxTick = 0;
+    const allNotes = [];
+    const allSustain = [];
+
+    const tracks = rawTracks.map((rt, idx) => {
+      const color = TRACK_PALETTE[idx % TRACK_PALETTE.length];
+      for (const n of rt.notes) {
+        const start = tickToSec(n.startTick);
+        const end = tickToSec(n.endTick);
+        const dur = Math.max(0.02, end - start);
+        if (n.pitch < minPitch) minPitch = n.pitch;
+        if (n.pitch > maxPitch) maxPitch = n.pitch;
+        if (start + dur > maxEnd) maxEnd = start + dur;
+        if (dur > maxDuration) maxDuration = dur;
+        if (n.endTick > maxTick) maxTick = n.endTick;
+        allNotes.push({
+          pitch: n.pitch,
+          velocity: n.velocity,
+          channel: n.channel,
+          trackIdx: idx,
+          start,
+          end: start + dur,
+          dur
+        });
+      }
+      for (const s of rt.sustainEvents) {
+        allSustain.push({
+          time: tickToSec(s.tick),
+          trackIdx: idx,
+          channel: s.channel,
+          down: s.down
+        });
+      }
+      const voice = programToVoice(rt.program);
+      const isBass = voice === 'bass' || /bass/i.test(rt.name);
+      let pan = 0;
+      if (rawTracks.length === 2) {
+        pan = idx === 0 ? -0.38 : 0.38;
+      } else if (rawTracks.length > 2 && !isBass) {
+        const spread = [-0.72, 0.72, -0.45, 0.45, -0.85, 0.85, -0.25, 0.25];
+        pan = spread[idx % spread.length];
+      }
+      return {
+        idx,
+        name: rt.name,
+        program: rt.program,
+        voice,
+        color,
+        muted: false,
+        visible: true,
+        practice: idx === 0 && rawTracks.length === 1 ? true : (idx === rawTracks.length - 1 ? true : false),
+        volume: 1.0,
+        pan
+      };
+    });
+
+    allNotes.sort((a, b) => a.start - b.start || a.pitch - b.pitch);
+    allSustain.sort((a, b) => a.time - b.time);
+
+    // Build measure lines & metronome beats up to maxTick + 1 bar
+    const measures = [];
+    const beats = [];
+    let barNum = 1;
+    let curTick = 0;
+    let tsIdx = 0;
+    const limitTick = maxTick + ppqn * 4;
+
+    while (curTick <= limitTick) {
+      while (tsIdx + 1 < timeSigs.length && timeSigs[tsIdx + 1].tick <= curTick) {
+        tsIdx++;
+      }
+      const ts = timeSigs[tsIdx];
+      const beatTicks = (ppqn * 4) / ts.den;
+      const barTicks = beatTicks * ts.num;
+      measures.push({ bar: barNum, time: tickToSec(curTick) });
+      for (let b = 0; b < ts.num; b++) {
+        const bTick = curTick + b * beatTicks;
+        if (bTick > limitTick) break;
+        beats.push({ time: tickToSec(bTick), downbeat: b === 0 });
+      }
+      barNum++;
+      curTick += barTicks;
+    }
+
+    const initialBpm = Math.round(60e6 / tempoMap[0].usPerBeat);
+    const tempoPoints = tempoMap.map(t => ({
+      time: t.sec,
+      bpm: Math.round(60e6 / t.usPerBeat)
+    }));
+
+    return {
+      ppqn,
+      tracks,
+      allNotes,
+      allSustain,
+      measures,
+      beats,
+      tempoPoints,
+      initialBpm,
+      keySignature,
+      duration: maxEnd,
+      maxDuration,
+      minPitch,
+      maxPitch
+    };
+  }
+
+  // === DEMO PIECE (BWV 846, 16 bars) ===
+  function buildBwv846MidiBytes() {
+    // 16 bars of Bach's Prelude in C major (BWV 846), 66 BPM, 4/4, C major
+    const chords = [
+      [60, 64, 67, 72, 76], // 1: C
+      [60, 62, 69, 74, 77], // 2: Dm7/C
+      [59, 62, 67, 74, 77], // 3: G7/B
+      [60, 64, 67, 72, 76], // 4: C
+      [60, 64, 69, 76, 81], // 5: Am/C
+      [60, 62, 66, 69, 74], // 6: D7/C
+      [59, 62, 67, 74, 79], // 7: G/B
+      [59, 60, 64, 67, 72], // 8: Cmaj7/B
+      [57, 60, 64, 67, 72], // 9: Am7
+      [50, 57, 62, 66, 72], // 10: D7
+      [55, 59, 62, 67, 71], // 11: G
+      [55, 58, 64, 67, 73], // 12: C#dim7/G
+      [53, 57, 62, 69, 74], // 13: Dm/F
+      [53, 56, 62, 65, 71], // 14: Bdim7/F
+      [52, 55, 60, 67, 72], // 15: C/E
+      [52, 53, 57, 60, 65]  // 16: Fmaj7/E
+    ];
+
+    const ppqn = 480;
+    const sixteenth = ppqn / 4; // 120 ticks
+    const halfBar = ppqn * 2;   // 960 ticks
+
+    function pushVLQ(arr, val) {
+      const buf = [val & 0x7F];
+      let v = val >>> 7;
+      while (v > 0) {
+        buf.unshift((v & 0x7F) | 0x80);
+        v >>>= 7;
+      }
+      for (const b of buf) arr.push(b);
+    }
+
+    function encodeTrack(events) {
+      events.sort((a, b) => a.tick - b.tick || a.order - b.order);
+      const body = [];
+      let prevTick = 0;
+      for (const ev of events) {
+        pushVLQ(body, Math.max(0, ev.tick - prevTick));
+        prevTick = ev.tick;
+        for (const b of ev.bytes) body.push(b);
+      }
+      // End of track
+      pushVLQ(body, 0);
+      body.push(0xFF, 0x2F, 0x00);
+
+      const hdr = [
+        0x4D, 0x54, 0x72, 0x6B,
+        (body.length >>> 24) & 0xFF,
+        (body.length >>> 16) & 0xFF,
+        (body.length >>> 8) & 0xFF,
+        body.length & 0xFF
+      ];
+      return hdr.concat(body);
+    }
+
+    // Track 0: Bass held notes (left hand) + tempo/time/key meta
+    const usPerBeat = Math.round(60e6 / 66); // 66 BPM
+    const t0 = [
+      { tick: 0, order: 0, bytes: [0xFF, 0x51, 0x03, (usPerBeat >> 16) & 0xFF, (usPerBeat >> 8) & 0xFF, usPerBeat & 0xFF] },
+      { tick: 0, order: 1, bytes: [0xFF, 0x58, 0x04, 0x04, 0x02, 0x18, 0x08] },
+      { tick: 0, order: 2, bytes: [0xFF, 0x59, 0x02, 0x00, 0x00] },
+      { tick: 0, order: 3, bytes: [0xFF, 0x03, 0x09, ...'Left Hand'.split('').map(c => c.charCodeAt(0))] }
+    ];
+
+    // Track 1: Arpeggio (right hand)
+    const t1 = [
+      { tick: 0, order: 0, bytes: [0xFF, 0x03, 0x0A, ...'Right Hand'.split('').map(c => c.charCodeAt(0))] }
+    ];
+
+    chords.forEach((chord, barIdx) => {
+      const barTick = barIdx * ppqn * 4;
+      for (let half = 0; half < 2; half++) {
+        const base = barTick + half * halfBar;
+        // Bass note 1 held for full half-bar
+        t0.push({ tick: base, order: 10, bytes: [0x90, chord[0], 72] });
+        t0.push({ tick: base + halfBar - 10, order: 5, bytes: [0x80, chord[0], 0] });
+        // Bass note 2 starts 1 sixteenth later, held for 7 sixteenths
+        t0.push({ tick: base + sixteenth, order: 10, bytes: [0x90, chord[1], 68] });
+        t0.push({ tick: base + halfBar - 10, order: 5, bytes: [0x80, chord[1], 0] });
+
+        // Top 3 notes arpeggiated: 2, 3, 4, 2, 3, 4
+        const pattern = [2, 3, 4, 2, 3, 4];
+        pattern.forEach((idx, step) => {
+          const st = base + (step + 2) * sixteenth;
+          const en = st + sixteenth - 10;
+          t1.push({ tick: st, order: 10, bytes: [0x91, chord[idx], 76 + (step === 2 || step === 5 ? 6 : 0)] });
+          t1.push({ tick: en, order: 5, bytes: [0x81, chord[idx], 0] });
+        });
+      }
+    });
+
+    const trk0Bytes = encodeTrack(t0);
+    const trk1Bytes = encodeTrack(t1);
+    const mthd = [
+      0x4D, 0x54, 0x68, 0x64,
+      0x00, 0x00, 0x00, 0x06,
+      0x00, 0x01,
+      0x00, 0x02,
+      (ppqn >> 8) & 0xFF, ppqn & 0xFF
+    ];
+    return new Uint8Array(mthd.concat(trk0Bytes, trk1Bytes));
+  }
+
+  // === WEB AUDIO SYNTH & VOICES ===
+  const VOICE_PRESETS = {
+    piano:       { label: 'Grand Piano',   o1: 'triangle', o2: 'sine',     m2: 2, o3: 'sine',     m3: 3, g2: 0.28, g3: 0.10, detune: 2.5, atk: 0.004, settle: 0.065, settleRatio: 0.72, decay: 3.6, sustain: false, noise: 0.14, cutoffBase: 420,  cutoffVel: 4800, q: 0.7 },
+    epiano:      { label: 'Electric Piano',o1: 'sine',     o2: 'sine',     m2: 2, o3: 'sine',     m3: 7, g2: 0.22, g3: 0.09, detune: 1.5, atk: 0.005, settle: 0.045, settleRatio: 0.78, decay: 3.8, sustain: false, noise: 0.03, cutoffBase: 900,  cutoffVel: 3400, q: 0.6 },
+    organ:       { label: 'Organ',         o1: 'sine',     o2: 'triangle', m2: 2, o3: 'sine',     m3: 4, g2: 0.45, g3: 0.28, detune: 2.0, atk: 0.014, settle: 0.030, settleRatio: 0.94, decay: 12.0,sustain: true,  noise: 0.01, cutoffBase: 1400, cutoffVel: 2600, q: 0.5 },
+    harpsichord: { label: 'Harpsichord',   o1: 'sawtooth', o2: 'sawtooth', m2: 2, o3: 'triangle', m3: 3, g2: 0.35, g3: 0.18, detune: 3.5, atk: 0.002, settle: 0.050, settleRatio: 0.65, decay: 2.1, sustain: false, noise: 0.12, cutoffBase: 1200, cutoffVel: 5200, q: 1.2 },
+    strings:     { label: 'Strings',       o1: 'sawtooth', o2: 'sawtooth', m2: 1, o3: 'triangle', m3: 2, g2: 0.65, g3: 0.20, detune: 8.5, atk: 0.110, settle: 0.080, settleRatio: 0.92, decay: 12.0,sustain: true,  noise: 0.00, cutoffBase: 700,  cutoffVel: 2600, q: 0.6 },
+    guitar:      { label: 'Guitar',        o1: 'triangle', o2: 'sawtooth', m2: 2, o3: 'sine',     m3: 3, g2: 0.24, g3: 0.12, detune: 1.8, atk: 0.003, settle: 0.060, settleRatio: 0.64, decay: 2.4, sustain: false, noise: 0.08, cutoffBase: 550,  cutoffVel: 3800, q: 0.9 },
+    bass:        { label: 'Bass',          o1: 'triangle', o2: 'sine',     m2: 1, o3: 'sawtooth', m3: 2, g2: 0.55, g3: 0.14, detune: 1.2, atk: 0.005, settle: 0.070, settleRatio: 0.72, decay: 2.2, sustain: false, noise: 0.04, cutoffBase: 260,  cutoffVel: 1400, q: 1.1 },
+    synth:       { label: 'Synth',         o1: 'sawtooth', o2: 'square',   m2: 1, o3: 'sawtooth', m3: 2, g2: 0.32, g3: 0.22, detune: 7.0, atk: 0.015, settle: 0.060, settleRatio: 0.88, decay: 10.0,sustain: true,  noise: 0.00, cutoffBase: 600,  cutoffVel: 4200, q: 2.2 },
+    musicbox:    { label: 'Music Box',     o1: 'sine',     o2: 'sine',     m2: 4, o3: 'sine',     m3: 6.2,g2: 0.26, g3: 0.08, detune: 0.5, atk: 0.002, settle: 0.040, settleRatio: 0.62, decay: 1.9, sustain: false, noise: 0.02, cutoffBase: 2400, cutoffVel: 4800, q: 0.5 }
+  };
+
+  function programToVoice(p) {
+    if (p >= 4 && p <= 5) return 'epiano';
+    if (p >= 6 && p <= 7) return 'harpsichord';
+    if (p >= 8 && p <= 15) return 'musicbox';
+    if (p >= 16 && p <= 23) return 'organ';
+    if (p >= 24 && p <= 31) return 'guitar';
+    if (p >= 32 && p <= 39) return 'bass';
+    if (p >= 40 && p <= 55) return 'strings';
+    if (p >= 80 && p <= 95) return 'synth';
+    return 'piano';
+  }
+
+  class PianoSynth {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.compressor = null;
+      this.noiseBuf = null;
+      this.voices = []; // active voices for oldest-voice stealing (limit 64)
+      this.sustainByChannel = new Map();
+      this.sustainedVoices = new Set();
+      this.releaseTime = 0.14;
+      this.pedalMode = 'auto'; // 'auto' | 'hold' | 'off'
+      this.reverbEnabled = false;
+      this.reverbMix = 0.30;
+      this.reverbDecay = 2.0;
+      this.delayEnabled = false;
+      this.delayTime = 0.28;
+      this.delayFeedback = 0.35;
+      this.delayMix = 0.25;
+      this.convolver = null;
+      this.reverbWet = null;
+      this.delayNode = null;
+      this.delayFilter = null;
+      this.delayFdbk = null;
+      this.delayWet = null;
+    }
+
+    _buildReverbImpulse(decaySec) {
+      if (!this.ctx || !this.convolver) return;
+      const rate = this.ctx.sampleRate;
+      const len = Math.max(1, Math.floor(rate * Math.max(0.25, decaySec)));
+      const buf = this.ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const env = Math.pow(1 - i / len, 2.4);
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+      }
+      this.convolver.buffer = buf;
+    }
+
+    updateFxParams(rebuildImpulse = false) {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      if (this.reverbWet) {
+        this.reverbWet.gain.setTargetAtTime(this.reverbEnabled ? this.reverbMix : 0, t, 0.02);
+      }
+      if (rebuildImpulse) {
+        this._buildReverbImpulse(this.reverbDecay);
+      }
+      if (this.delayNode && this.delayFdbk && this.delayWet) {
+        this.delayNode.delayTime.setTargetAtTime(this.delayTime, t, 0.02);
+        this.delayFdbk.gain.setTargetAtTime(this.delayEnabled ? Math.min(0.82, this.delayFeedback) : 0, t, 0.02);
+        this.delayWet.gain.setTargetAtTime(this.delayEnabled ? this.delayMix : 0, t, 0.02);
+      }
+    }
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC();
+        this.compressor = this.ctx.createDynamicsCompressor();
+        this.compressor.threshold.value = -14;
+        this.compressor.knee.value = 18;
+        this.compressor.ratio.value = 6;
+        this.compressor.attack.value = 0.003;
+        this.compressor.release.value = 0.15;
+
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.72;
+        this.master.connect(this.compressor);
+
+        // Reverb send bus
+        this.convolver = this.ctx.createConvolver();
+        this.reverbWet = this.ctx.createGain();
+        this.master.connect(this.convolver);
+        this.convolver.connect(this.reverbWet);
+        this.reverbWet.connect(this.compressor);
+        this._buildReverbImpulse(this.reverbDecay);
+
+        // Stereo warm delay send bus
+        this.delayNode = this.ctx.createDelay(1.5);
+        this.delayFilter = this.ctx.createBiquadFilter();
+        this.delayFilter.type = 'lowpass';
+        this.delayFilter.frequency.value = 2800;
+        this.delayFdbk = this.ctx.createGain();
+        this.delayWet = this.ctx.createGain();
+
+        this.master.connect(this.delayNode);
+        this.delayNode.connect(this.delayFilter);
+        this.delayFilter.connect(this.delayFdbk);
+        this.delayFdbk.connect(this.delayNode);
+        this.delayFilter.connect(this.delayWet);
+        this.delayWet.connect(this.compressor);
+
+        this.compressor.connect(this.ctx.destination);
+        this.updateFxParams(false);
+
+        // Precompute short noise buffer for hammer transient
+        const len = Math.floor(this.ctx.sampleRate * 0.04);
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const ch = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+        }
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      return this.ctx;
+    }
+
+    noteOn(pitch, velocity, when, duration, volume = 1.0, channel = 0, voiceId = 'piano', pan = 0) {
+      const ctx = this.ensureContext();
+      const t = Math.max(ctx.currentTime, when);
+      const vp = VOICE_PRESETS[voiceId] || VOICE_PRESETS.piano;
+
+      // Voice limit 64 with oldest-voice stealing
+      if (this.voices.length >= 64) {
+        const oldest = this.voices.shift();
+        this._forceStopVoice(oldest, t);
+      }
+
+      const freq = 440 * Math.pow(2, (pitch - 69) / 12);
+      const vel = Math.max(0.05, Math.min(1, velocity));
+
+      // Decay time: longer for low notes, shorter for high (sustained voices hold steady)
+      const normPitch = Math.max(0, Math.min(1, (pitch - 21) / 87));
+      const decayTime = vp.sustain ? vp.decay : Math.max(0.35, vp.decay - normPitch * (vp.decay * 0.72));
+
+      const env = ctx.createGain();
+      const attackTime = vp.atk;
+      const settleTime = vp.settle;
+      const peakGain = (0.18 * vel + 0.03) * volume * (vp.sustain ? 0.75 : 1.0);
+      const settleGain = peakGain * vp.settleRatio;
+      const endGain = vp.sustain ? settleGain * 0.92 : 0.0005;
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(peakGain, t + attackTime);
+      env.gain.exponentialRampToValueAtTime(settleGain, t + attackTime + settleTime);
+      env.gain.exponentialRampToValueAtTime(endGain, t + attackTime + settleTime + decayTime);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      const cutoff = vp.cutoffBase + vel * vp.cutoffVel * (1 - normPitch * 0.35);
+      filter.frequency.setValueAtTime(cutoff, t);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(240, cutoff * (vp.sustain ? 0.75 : 0.35)), t + Math.min(decayTime, 1.4));
+      filter.Q.value = vp.q;
+
+      // Detuned partials driven by voice preset
+      const osc1 = ctx.createOscillator();
+      osc1.type = vp.o1;
+      osc1.frequency.setValueAtTime(freq, t);
+      osc1.detune.setValueAtTime(-vp.detune, t);
+
+      const osc2 = ctx.createOscillator();
+      osc2.type = vp.o2;
+      osc2.frequency.setValueAtTime(freq * vp.m2, t);
+      osc2.detune.setValueAtTime(vp.detune, t);
+      const g2 = ctx.createGain();
+      g2.gain.value = vp.g2;
+
+      const osc3 = ctx.createOscillator();
+      osc3.type = vp.o3;
+      osc3.frequency.setValueAtTime(freq * vp.m3, t);
+      const g3 = ctx.createGain();
+      g3.gain.value = vp.g3;
+
+      // Optional filtered noise hammer/pluck transient
+      if (vp.noise > 0) {
+        const noise = ctx.createBufferSource();
+        noise.buffer = this.noiseBuf;
+        const nFilter = ctx.createBiquadFilter();
+        nFilter.type = 'bandpass';
+        nFilter.frequency.value = Math.min(6000, freq * 3.5 + 800);
+        nFilter.Q.value = 1.2;
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(vp.noise * vel * volume, t);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+        noise.connect(nFilter);
+        nFilter.connect(nGain);
+        nGain.connect(this.master);
+        noise.start(t);
+      }
+
+      osc1.connect(filter);
+      osc2.connect(g2);
+      g2.connect(filter);
+      osc3.connect(g3);
+      g3.connect(filter);
+
+      const panner = ctx.createStereoPanner();
+      panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), t);
+
+      filter.connect(env);
+      env.connect(panner);
+      panner.connect(this.master);
+
+      osc1.start(t);
+      osc2.start(t);
+      osc3.start(t);
+
+      const voice = {
+        pitch,
+        channel,
+        osc1,
+        osc2,
+        osc3,
+        env,
+        t0: t,
+        attackTime,
+        settleTime,
+        peakGain,
+        settleGain,
+        endGain,
+        decayTime,
+        released: false,
+        releaseTime: t + attackTime + settleTime + decayTime + 0.1
+      };
+      this.voices.push(voice);
+
+      if (duration != null) {
+        this.scheduleRelease(voice, t + duration);
+      }
+      return voice;
+    }
+
+    _envValueAt(v, t) {
+      const dt = t - v.t0;
+      if (dt <= 0) return 0.0001;
+      if (dt < v.attackTime) {
+        return Math.max(0.0001, v.peakGain * (dt / v.attackTime));
+      }
+      const afterAtk = dt - v.attackTime;
+      if (afterAtk < v.settleTime) {
+        return v.peakGain * Math.pow(v.settleGain / v.peakGain, afterAtk / v.settleTime);
+      }
+      const afterSettle = afterAtk - v.settleTime;
+      if (afterSettle < v.decayTime) {
+        return v.settleGain * Math.pow(v.endGain / v.settleGain, afterSettle / v.decayTime);
+      }
+      return v.endGain;
+    }
+
+    scheduleRelease(voice, when) {
+      if (!voice || voice.released) return;
+      const ctx = this.ctx;
+      const t = Math.max(ctx.currentTime, when);
+
+      const sustained = this.pedalMode === 'hold' || (this.pedalMode === 'auto' && this.sustainByChannel.get(voice.channel));
+      if (sustained) {
+        voice.pendingRelease = true;
+        this.sustainedVoices.add(voice);
+        return;
+      }
+
+      const rel = Math.max(0.03, this.releaseTime);
+      voice.released = true;
+      voice.releaseTime = t + rel + 0.03;
+      try {
+        const valAtT = Math.max(0.0001, this._envValueAt(voice, t));
+        voice.env.gain.cancelScheduledValues(t);
+        voice.env.gain.setValueAtTime(valAtT, t);
+        voice.env.gain.exponentialRampToValueAtTime(0.0001, t + rel);
+        voice.osc1.stop(t + rel + 0.02);
+        voice.osc2.stop(t + rel + 0.02);
+        voice.osc3.stop(t + rel + 0.02);
+      } catch (_) {}
+      setTimeout(() => {
+        const idx = this.voices.indexOf(voice);
+        if (idx !== -1) this.voices.splice(idx, 1);
+      }, Math.max(0, (t + rel + 0.04 - ctx.currentTime) * 1000));
+    }
+
+    setPedalMode(mode) {
+      this.pedalMode = mode;
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      if (mode !== 'hold') {
+        for (const v of Array.from(this.sustainedVoices)) {
+          if (mode === 'off' || !this.sustainByChannel.get(v.channel)) {
+            this.sustainedVoices.delete(v);
+            this.scheduleRelease(v, t);
+          }
+        }
+      }
+    }
+
+    setSustain(channel, down, when) {
+      const ctx = this.ensureContext();
+      const t = Math.max(ctx.currentTime, when);
+      this.sustainByChannel.set(channel, down);
+      if (!down && this.pedalMode !== 'hold') {
+        for (const v of Array.from(this.sustainedVoices)) {
+          if (v.channel === channel) {
+            this.sustainedVoices.delete(v);
+            this.scheduleRelease(v, t);
+          }
+        }
+      }
+    }
+
+    _forceStopVoice(voice, t) {
+      if (!voice) return;
+      voice.released = true;
+      this.sustainedVoices.delete(voice);
+      try {
+        voice.env.gain.cancelScheduledValues(t);
+        voice.env.gain.setValueAtTime(Math.max(0.0001, voice.env.gain.value), t);
+        voice.env.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+        voice.osc1.stop(t + 0.03);
+        voice.osc2.stop(t + 0.03);
+        voice.osc3.stop(t + 0.03);
+      } catch (_) {}
+    }
+
+    stopAll() {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      for (const v of this.voices) {
+        this._forceStopVoice(v, t);
+      }
+      this.voices = [];
+      this.sustainedVoices.clear();
+      this.sustainByChannel.clear();
+    }
+
+    playMetronomeClick(downbeat, when) {
+      const ctx = this.ensureContext();
+      const t = Math.max(ctx.currentTime, when);
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(downbeat ? 1320 : 880, t);
+      g.gain.setValueAtTime(downbeat ? 0.22 : 0.13, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      osc.connect(g);
+      g.connect(this.compressor);
+      osc.start(t);
+      osc.stop(t + 0.05);
+    }
+  }
+
+  // === STORAGE (IndexedDB & localStorage) ===
+  const DB_NAME = 'klavyk-db';
+  const STORE_NAME = 'recent-files';
+
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'name' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveRecentFile(name, bytes) {
+    try {
+      const db = await openDb();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put({ name, bytes: bytes.slice(), lastOpened: Date.now() });
+    } catch (_) {}
+  }
+
+  async function loadRecentFiles() {
+    try {
+      const db = await openDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const items = (req.result || []).sort((a, b) => b.lastOpened - a.lastOpened).slice(0, 10);
+          resolve(items);
+        };
+        req.onerror = () => resolve([]);
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveSongPrefs(fileKey, prefs) {
+    try {
+      localStorage.setItem(`klavyk:prefs:${fileKey}`, JSON.stringify(prefs));
+    } catch (_) {}
+  }
+
+  function loadSongPrefs(fileKey) {
+    try {
+      const raw = localStorage.getItem(`klavyk:prefs:${fileKey}`);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // === APP STATE ===
+  const synth = new PianoSynth();
+
+  const state = {
+    song: null,
+    fileKey: '',
+    playing: false,
+    songTime: 0,
+    anchorSongTime: 0,
+    anchorAudioTime: 0,
+    tempoScale: 1.0, // 0.25 .. 2.0
+    zoomScale: 1.0,  // 0.4 .. 2.2
+    metronome: false,
+    practiceMode: false,
+    practiceWaiting: false,
+    practiceNextIdx: 0,
+    markers: [],     // sorted array of seconds
+    loopA: null,
+    loopB: null,
+    schedNoteIdx: 0,
+    schedSustainIdx: 0,
+    schedBeatIdx: 0,
+    schedTimer: null,
+    // Keyboard range
+    lowMidi: 36,
+    highMidi: 95,
+    whiteKeys: [],
+    keyGeom: new Map(), // midi -> { x, y, w, h, isBlack, whiteIdx }
+    // User live input
+    userHeldNotes: new Map(), // midi -> { voice, source }
+    computerOctave: 4,
+    computerHeldKeys: new Map(), // code -> midi
+    midiRequested: false,
+    midiAccess: null,
+    // Visual & audio options
+    overallVoice: 'track',
+    releaseTime: 0.14,
+    pedalMode: 'auto', // 'auto' | 'hold' | 'off'
+    reverbEnabled: false,
+    reverbMix: 0.30,
+    reverbDecay: 2.0,
+    delayEnabled: false,
+    delayTime: 0.28,
+    delayFeedback: 0.35,
+    delayMix: 0.25,
+    dropEffect: 'wisps',
+    showKeyLabels: false,
+    scaleRoot: -1, // -1 = All
+    scaleType: 'major',
+    scaleOnly: false,
+    activeAutoNotes: new Set() // track keys currently lit by falling notes for burst trigger
+  };
+
+  // === DOM ELEMENTS ===
+  const startScreen = document.getElementById('start-screen');
+  const playerScreen = document.getElementById('player-screen');
+  const dropZone = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('file-input');
+  const startError = document.getElementById('start-error');
+  const demoBtn = document.getElementById('demo-btn');
+  const recentSection = document.getElementById('recent-section');
+  const recentList = document.getElementById('recent-list');
+
+  const btnBack = document.getElementById('btn-back');
+  const btnHelp = document.getElementById('btn-help');
+  const btnPlay = document.getElementById('btn-play');
+  const iconPlay = document.getElementById('icon-play');
+  const iconPause = document.getElementById('icon-pause');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnTempoDown = document.getElementById('btn-tempo-down');
+  const btnTempoUp = document.getElementById('btn-tempo-up');
+  const tempoPctEl = document.getElementById('tempo-pct');
+  const tempoBpmEl = document.getElementById('tempo-bpm');
+
+  const btnMetro = document.getElementById('btn-metro');
+  const btnZoom = document.getElementById('btn-zoom');
+  const btnTracks = document.getElementById('btn-tracks');
+  const btnMarker = document.getElementById('btn-marker');
+  const btnPractice = document.getElementById('btn-practice');
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+
+  const progressWrap = document.getElementById('progress-wrap');
+  const progressCanvas = document.getElementById('progress-canvas');
+  const stageWrap = document.getElementById('stage-wrap');
+  const notesCanvas = document.getElementById('notes-canvas');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const keyboardWrap = document.getElementById('keyboard-wrap');
+  const keyboardCanvas = document.getElementById('keyboard-canvas');
+
+  const zoomPanel = document.getElementById('zoom-panel');
+  const zoomSlider = document.getElementById('zoom-slider');
+  const zoomVal = document.getElementById('zoom-val');
+  const trackPanel = document.getElementById('track-panel');
+  const helpDialog = document.getElementById('help-dialog');
+  const helpClose = document.getElementById('help-close');
+
+  // Offscreen static caches
+  const bgStaticCanvas = document.createElement('canvas');
+  const kbStaticCanvas = document.createElement('canvas');
+  let dpr = window.devicePixelRatio || 1;
+  let stageW = 0, stageH = 0;
+  let kbW = 0, kbH = 0;
+  let progW = 0, progH = 0;
+
+  // === KEYBOARD GEOMETRY ===
+  function computeKeyboardRange(song) {
+    // Round out to whole octaves (C..B) with 1 octave padding, minimum 4 octaves
+    let lowOct = Math.floor(song.minPitch / 12) - 1;
+    let highOct = Math.floor(song.maxPitch / 12) + 1;
+    lowOct = Math.max(0, lowOct);
+    highOct = Math.min(9, highOct);
+
+    while (highOct - lowOct + 1 < 4) {
+      if (lowOct > 0) lowOct--;
+      if (highOct - lowOct + 1 < 4 && highOct < 9) highOct++;
+    }
+    state.lowMidi = lowOct * 12;
+    state.highMidi = Math.min(127, highOct * 12 + 11);
+  }
+
+  function rebuildKeyboardGeometry() {
+    state.whiteKeys = [];
+    state.keyGeom.clear();
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      if (WHITE_SEMITONES.has(m % 12)) {
+        state.whiteKeys.push(m);
+      }
+    }
+    const whiteCount = state.whiteKeys.length;
+    const whiteW = kbW / whiteCount;
+    const blackW = whiteW * 0.58;
+    const blackH = kbH * 0.60;
+
+    let whiteIdx = 0;
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const semi = m % 12;
+      if (WHITE_SEMITONES.has(semi)) {
+        state.keyGeom.set(m, {
+          x: whiteIdx * whiteW,
+          y: 0,
+          w: whiteW,
+          h: kbH,
+          isBlack: false,
+          whiteIdx
+        });
+        whiteIdx++;
+      }
+    }
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const semi = m % 12;
+      if (BLACK_SEMITONES.has(semi)) {
+        const leftWhite = state.keyGeom.get(m - 1);
+        const x = leftWhite ? leftWhite.x + whiteW - blackW / 2 : 0;
+        state.keyGeom.set(m, {
+          x,
+          y: 0,
+          w: blackW,
+          h: blackH,
+          isBlack: true
+        });
+      }
+    }
+  }
+
+  function renderStaticLayers() {
+    dpr = window.devicePixelRatio || 1;
+    const sRect = stageWrap.getBoundingClientRect();
+    const kRect = keyboardWrap.getBoundingClientRect();
+    const pRect = progressWrap.getBoundingClientRect();
+
+    stageW = Math.max(1, Math.floor(sRect.width));
+    stageH = Math.max(1, Math.floor(sRect.height));
+    kbW = Math.max(1, Math.floor(kRect.width));
+    kbH = Math.max(1, Math.floor(kRect.height));
+    progW = Math.max(1, Math.floor(pRect.width));
+    progH = Math.max(1, Math.floor(pRect.height));
+
+    notesCanvas.width = Math.floor(stageW * dpr);
+    notesCanvas.height = Math.floor(stageH * dpr);
+    const fxDpr = Math.min(dpr, 1.5);
+    fxCanvas.width = Math.max(1, Math.floor(stageW * fxDpr));
+    fxCanvas.height = Math.max(1, Math.floor(stageH * fxDpr));
+    keyboardCanvas.width = Math.floor(kbW * dpr);
+    keyboardCanvas.height = Math.floor(kbH * dpr);
+    progressCanvas.width = Math.floor(progW * dpr);
+    progressCanvas.height = Math.floor(progH * dpr);
+
+    rebuildKeyboardGeometry();
+
+    // 1. Static falling area background (C boundary vertical lines)
+    bgStaticCanvas.width = Math.floor(stageW * dpr);
+    bgStaticCanvas.height = Math.floor(stageH * dpr);
+    const bctx = bgStaticCanvas.getContext('2d');
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bctx.fillStyle = '#303030';
+    bctx.fillRect(0, 0, stageW, stageH);
+
+    bctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    bctx.lineWidth = 1;
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      if (m % 12 === 0) {
+        const g = state.keyGeom.get(m);
+        if (g) {
+          const x = Math.round(g.x) + 0.5;
+          bctx.beginPath();
+          bctx.moveTo(x, 0);
+          bctx.lineTo(x, stageH);
+          bctx.stroke();
+        }
+      }
+    }
+
+    // 2. Static keyboard base
+    kbStaticCanvas.width = Math.floor(kbW * dpr);
+    kbStaticCanvas.height = Math.floor(kbH * dpr);
+    const kctx = kbStaticCanvas.getContext('2d');
+    kctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Draw ivory white keys
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (!g || g.isBlack) continue;
+      drawWhiteKey(kctx, g, m, null);
+    }
+
+    // Draw glossy black keys
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (!g || !g.isBlack) continue;
+      drawBlackKey(kctx, g, null);
+    }
+
+    // Dark-red felt strip along top edge
+    kctx.fillStyle = '#6E1414';
+    kctx.fillRect(0, 0, kbW, 4);
+    kctx.fillStyle = '#4B0D0D';
+    kctx.fillRect(0, 3, kbW, 1);
+  }
+
+  function drawWhiteKey(ctx, g, midi, fillColor) {
+    const x = g.x;
+    const w = g.w;
+    const h = g.h;
+    const lipH = fillColor ? Math.max(3, Math.round(h * 0.04)) : Math.max(7, Math.min(12, Math.round(h * 0.085)));
+    const bodyH = h - lipH;
+
+    if (fillColor) {
+      const grad = ctx.createLinearGradient(0, 0, 0, bodyH);
+      grad.addColorStop(0, lightenHex(fillColor, 0.45));
+      grad.addColorStop(0.22, fillColor);
+      grad.addColorStop(1, adjustHex(fillColor, 0.88));
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, 0, w, bodyH);
+
+      // Luminous key-top vertical light bleed
+      const bleedGrad = ctx.createLinearGradient(0, 3, 0, bodyH * 0.42);
+      bleedGrad.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
+      bleedGrad.addColorStop(0.35, 'rgba(255, 255, 255, 0.16)');
+      bleedGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = bleedGrad;
+      ctx.fillRect(x + 1, 3, Math.max(0, w - 2), bodyH * 0.42 - 3);
+
+      // Pressed front lip
+      ctx.fillStyle = adjustHex(fillColor, 0.65);
+      ctx.fillRect(x, bodyH, w, lipH);
+      ctx.fillStyle = lightenHex(fillColor, 0.25);
+      ctx.fillRect(x, bodyH, w, 1);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, bodyH);
+      grad.addColorStop(0, '#E3E0D6');
+      grad.addColorStop(0.08, '#F9F8F4');
+      grad.addColorStop(0.88, '#F2EFE8');
+      grad.addColorStop(1, '#E6E2D8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, 0, w, bodyH);
+
+      // 3D front lip
+      const lipGrad = ctx.createLinearGradient(0, bodyH, 0, h);
+      lipGrad.addColorStop(0, '#D4D0C4');
+      lipGrad.addColorStop(1, '#B8B3A6');
+      ctx.fillStyle = lipGrad;
+      ctx.fillRect(x, bodyH, w, lipH);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.fillRect(x + 1, bodyH, Math.max(0, w - 2), 1);
+    }
+
+    // Subtle top shadow under felt strip
+    const topSh = ctx.createLinearGradient(0, 3, 0, 12);
+    topSh.addColorStop(0, fillColor ? 'rgba(0, 0, 0, 0.34)' : 'rgba(0, 0, 0, 0.20)');
+    topSh.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = topSh;
+    ctx.fillRect(x, 3, w, 9);
+
+    // Subtle inner left highlight & right edge shade
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.fillRect(x + 1, 4, 1, bodyH - 4);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.fillRect(x + w - 1, 4, 1, bodyH - 4);
+
+    // Thin dark separator
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(Math.round(x) + 0.5, 0);
+    ctx.lineTo(Math.round(x) + 0.5, h);
+    ctx.stroke();
+
+    // Small grey octave label on every C key above the front lip
+    if (midi % 12 === 0) {
+      const oct = Math.floor(midi / 12) - 1;
+      ctx.fillStyle = fillColor ? '#1E1E1E' : '#777777';
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`C${oct}`, x + w / 2, bodyH - 4);
+    }
+  }
+
+  function drawBlackKey(ctx, g, fillColor) {
+    const x = g.x;
+    const w = g.w;
+    const h = g.h;
+    const frontH = fillColor ? Math.max(5, Math.round(h * 0.09)) : Math.max(9, Math.round(h * 0.15));
+    const topH = h - frontH;
+    const sideW = Math.max(1.5, Math.round(w * 0.12));
+
+    // Cast shadow onto adjacent white keys
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+    ctx.fillRect(x - 1.5, 4, w + 3, h - 1);
+
+    // Main top face
+    if (fillColor) {
+      const grad = ctx.createLinearGradient(0, 0, 0, topH);
+      grad.addColorStop(0, adjustHex(fillColor, 0.85));
+      grad.addColorStop(1, fillColor);
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, 0, w, topH);
+
+      // Angled front bevel
+      ctx.fillStyle = adjustHex(fillColor, 0.55);
+      ctx.fillRect(x, topH, w, frontH);
+      ctx.fillStyle = lightenHex(fillColor, 0.25);
+      ctx.fillRect(x + sideW, topH, Math.max(1, w - sideW * 2), 1);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, topH);
+      grad.addColorStop(0, '#363636');
+      grad.addColorStop(0.75, '#1D1D1D');
+      grad.addColorStop(1, '#121212');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, 0, w, topH);
+
+      // Side bevels
+      ctx.fillStyle = '#0D0D0D';
+      ctx.fillRect(x, 0, sideW, h);
+      ctx.fillRect(x + w - sideW, 0, sideW, h);
+
+      // Angled front bevel slope
+      const fGrad = ctx.createLinearGradient(0, topH, 0, h);
+      fGrad.addColorStop(0, '#444444');
+      fGrad.addColorStop(0.35, '#262626');
+      fGrad.addColorStop(1, '#0C0C0C');
+      ctx.fillStyle = fGrad;
+      ctx.fillRect(x + sideW, topH, Math.max(1, w - sideW * 2), frontH);
+
+      // Crisp highlight ridge between top face and front slope
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+      ctx.fillRect(x + sideW, topH, Math.max(1, w - sideW * 2), 1);
+    }
+
+    // Subtle top specular highlight
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+    ctx.fillRect(x + sideW, 4, Math.max(1, w - sideW * 2), 2);
+
+    ctx.strokeStyle = '#080808';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, 0.5, w - 1, h - 1);
+  }
+
+  // === BINARY SEARCH FOR VISIBLE NOTES ===
+  function lowerBoundNotes(arr, targetStart) {
+    let lo = 0;
+    let hi = arr.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (arr[mid].start < targetStart) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  // === SCHEDULER & PRACTICE ===
+  function getCurrentTempoBpm() {
+    if (!state.song) return 120;
+    const pts = state.song.tempoPoints;
+    let bpm = pts[0].bpm;
+    for (let i = 1; i < pts.length; i++) {
+      if (pts[i].time <= state.songTime) bpm = pts[i].bpm;
+      else break;
+    }
+    return Math.round(bpm * state.tempoScale);
+  }
+
+  function updateTempoDisplay() {
+    tempoPctEl.textContent = `${Math.round(state.tempoScale * 100)}%`;
+    tempoBpmEl.textContent = `${getCurrentTempoBpm()} BPM`;
+  }
+
+  function resetSchedIndices(time) {
+    const song = state.song;
+    if (!song) return;
+    state.schedNoteIdx = lowerBoundNotes(song.allNotes, time);
+    state.schedSustainIdx = 0;
+    while (state.schedSustainIdx < song.allSustain.length && song.allSustain[state.schedSustainIdx].time < time) {
+      state.schedSustainIdx++;
+    }
+    state.schedBeatIdx = 0;
+    while (state.schedBeatIdx < song.beats.length && song.beats[state.schedBeatIdx].time < time) {
+      state.schedBeatIdx++;
+    }
+    state.practiceNextIdx = lowerBoundNotes(song.allNotes, time);
+    state.practiceWaiting = false;
+  }
+
+  function seekTo(time, keepPlaying = state.playing) {
+    if (!state.song) return;
+    const clamped = Math.max(0, Math.min(state.song.duration, time));
+    synth.stopAll();
+    state.songTime = clamped;
+    state.anchorSongTime = clamped;
+    if (synth.ctx) {
+      state.anchorAudioTime = synth.ctx.currentTime;
+    }
+    state.activeAutoNotes.clear();
+    resetSchedIndices(clamped);
+    updateTempoDisplay();
+    if (!keepPlaying && state.playing) {
+      pausePlayback();
+    }
+  }
+
+  function startPlayback() {
+    if (!state.song) return;
+    const ctx = synth.ensureContext();
+    if (state.songTime >= state.song.duration) {
+      seekTo(0, true);
+    }
+    state.playing = true;
+    state.practiceWaiting = false;
+    state.anchorSongTime = state.songTime;
+    state.anchorAudioTime = ctx.currentTime;
+    resetSchedIndices(state.songTime);
+    iconPlay.classList.add('hidden');
+    iconPause.classList.remove('hidden');
+
+    if (state.schedTimer) clearInterval(state.schedTimer);
+    state.schedTimer = setInterval(schedulerTick, 25);
+  }
+
+  function pausePlayback() {
+    state.playing = false;
+    state.practiceWaiting = false;
+    if (state.schedTimer) {
+      clearInterval(state.schedTimer);
+      state.schedTimer = null;
+    }
+    synth.stopAll();
+    iconPlay.classList.remove('hidden');
+    iconPause.classList.add('hidden');
+  }
+
+  function togglePlayback() {
+    if (state.playing) pausePlayback();
+    else startPlayback();
+  }
+
+  function schedulerTick() {
+    if (!state.playing || !state.song) return;
+    const song = state.song;
+    const ctx = synth.ctx;
+    const now = ctx.currentTime;
+
+    if (!state.practiceWaiting) {
+      state.songTime = state.anchorSongTime + (now - state.anchorAudioTime) * state.tempoScale;
+    }
+
+    // Loop A-B check
+    if (state.loopA !== null && state.loopB !== null && state.songTime >= state.loopB) {
+      seekTo(state.loopA, true);
+      return;
+    }
+
+    // End of song check
+    if (state.songTime >= song.duration + 0.3) {
+      pausePlayback();
+      state.songTime = song.duration;
+      return;
+    }
+
+    // Practice mode wait check
+    if (state.practiceMode) {
+      while (state.practiceNextIdx < song.allNotes.length) {
+        const n = song.allNotes[state.practiceNextIdx];
+        if (!song.tracks[n.trackIdx].practice) {
+          state.practiceNextIdx++;
+          continue;
+        }
+        if (n.start <= state.songTime + 0.015) {
+          // Gather all practiced notes in this chord group (within 30ms)
+          const groupStart = n.start;
+          const required = new Set();
+          let endIdx = state.practiceNextIdx;
+          while (endIdx < song.allNotes.length && song.allNotes[endIdx].start - groupStart <= 0.03) {
+            const gn = song.allNotes[endIdx];
+            if (song.tracks[gn.trackIdx].practice) {
+              required.add(gn.pitch);
+            }
+            endIdx++;
+          }
+          let allHeld = true;
+          for (const p of required) {
+            if (!state.userHeldNotes.has(p)) {
+              allHeld = false;
+              break;
+            }
+          }
+          if (allHeld) {
+            state.practiceNextIdx = endIdx;
+            if (state.practiceWaiting) {
+              state.practiceWaiting = false;
+              state.anchorSongTime = state.songTime;
+              state.anchorAudioTime = now;
+            }
+          } else {
+            if (!state.practiceWaiting) {
+              state.practiceWaiting = true;
+              state.songTime = groupStart;
+              state.anchorSongTime = groupStart;
+              state.anchorAudioTime = now;
+            }
+            break;
+          }
+        } else {
+          break;
+        }
+      }
+    }
+
+    if (state.practiceWaiting) return;
+
+    const lookaheadSong = 0.1 * state.tempoScale;
+    const horizon = state.songTime + lookaheadSong;
+
+    // Schedule sustain events
+    while (state.schedSustainIdx < song.allSustain.length) {
+      const s = song.allSustain[state.schedSustainIdx];
+      if (s.time > horizon) break;
+      const when = now + (s.time - state.songTime) / state.tempoScale;
+      synth.setSustain(s.channel, s.down, when);
+      state.schedSustainIdx++;
+    }
+
+    // Schedule notes (skip practiced tracks when practice mode is on)
+    while (state.schedNoteIdx < song.allNotes.length) {
+      const n = song.allNotes[state.schedNoteIdx];
+      if (n.start > horizon) break;
+      const tr = song.tracks[n.trackIdx];
+      if (!tr.muted && !(state.practiceMode && tr.practice)) {
+        const when = now + (n.start - state.songTime) / state.tempoScale;
+        const dur = n.dur / state.tempoScale;
+        const voiceId = state.overallVoice === 'track' ? (tr.voice || 'piano') : state.overallVoice;
+        synth.noteOn(n.pitch, n.velocity, when, dur, tr.volume, n.channel, voiceId, tr.pan || 0);
+      }
+      state.schedNoteIdx++;
+    }
+
+    // Schedule metronome clicks
+    if (state.metronome) {
+      while (state.schedBeatIdx < song.beats.length) {
+        const b = song.beats[state.schedBeatIdx];
+        if (b.time > horizon) break;
+        const when = now + (b.time - state.songTime) / state.tempoScale;
+        synth.playMetronomeClick(b.downbeat, when);
+        state.schedBeatIdx++;
+      }
+    } else {
+      while (state.schedBeatIdx < song.beats.length && song.beats[state.schedBeatIdx].time <= state.songTime) {
+        state.schedBeatIdx++;
+      }
+    }
+
+    updateTempoDisplay();
+  }
+
+  // === PARTICLE SYSTEM ===
+  class ParticleSystem {
+    constructor() {
+      this.particles = [];
+      this.flashes = [];
+      this.bolts = [];
+      this.ribbons = [];
+      this.maxParticles = 8500;
+      this.simTime = 0;
+    }
+
+    clear() {
+      this.particles.length = 0;
+      this.flashes.length = 0;
+      this.bolts.length = 0;
+      this.ribbons.length = 0;
+    }
+
+    _curl(x, y, t) {
+      // Smooth multi-octave curl field for parallel-grained silky dust sheets & tendrils
+      const s1 = 0.0085;
+      const s2 = 0.021;
+      const vx = Math.sin(y * s1 + x * 0.0035 + t * 0.7) * 115
+               + Math.cos(y * s2 - x * s1 + t * 1.25) * 55;
+      const vy = Math.cos(x * s1 - y * 0.0035 + t * 0.6) * 45
+               + Math.sin(x * s2 + y * 0.01 - t * 1.05) * 32;
+      return [vx, vy];
+    }
+
+    _spawnParticle(p) {
+      if (this.particles.length >= this.maxParticles) {
+        this.particles.shift();
+      }
+      p.prevX = p.x;
+      p.prevY = p.y;
+      p.life = 0;
+      this.particles.push(p);
+    }
+
+    _subdivideBolt(x1, y1, x2, y2, disp, depth) {
+      let pts = [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+      let d = disp;
+      for (let lvl = 0; lvl < depth; lvl++) {
+        const next = [pts[0]];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          const mx = (a.x + b.x) * 0.5;
+          const my = (a.y + b.y) * 0.5;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len;
+          const ny = dx / len;
+          const off = (Math.random() - 0.5) * 2 * d;
+          next.push({ x: mx + nx * off, y: my + ny * off });
+          next.push(b);
+        }
+        pts = next;
+        d *= 0.52;
+      }
+      return pts;
+    }
+
+    _makeBolt(x, y, w, height, color) {
+      const sx = x + (Math.random() - 0.5) * w * 0.55;
+      const tx = sx + (Math.random() - 0.5) * Math.max(40, w * 3.2);
+      const ty = y - height;
+      const pts = this._subdivideBolt(sx, y, tx, ty, height * 0.24, 4);
+
+      const branches = [];
+      const branchCount = 3 + Math.floor(Math.random() * 3);
+      for (let b = 0; b < branchCount; b++) {
+        const idx = 2 + Math.floor(Math.random() * (pts.length - 5));
+        const orig = pts[idx];
+        const bLen = height * (0.22 + Math.random() * 0.28);
+        const dir = (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.random() * 0.65);
+        const bx2 = orig.x + Math.sin(dir) * bLen;
+        const by2 = orig.y - Math.cos(dir) * bLen * 0.85;
+        branches.push(this._subdivideBolt(orig.x, orig.y, bx2, by2, bLen * 0.22, 3));
+      }
+
+      if (this.bolts.length > 28) this.bolts.shift();
+      this.bolts.push({
+        pts,
+        branches,
+        color,
+        restrike: Math.random() < 0.75,
+        life: 0,
+        maxLife: 0.24 + Math.random() * 0.12
+      });
+    }
+
+    emitBurst(effect, x, w, y, color) {
+      if (effect === 'none') return;
+
+      if (effect === 'spark') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.35, color, life: 0, maxLife: 0.28 });
+        for (let i = 0; i < 22; i++) {
+          const ang = -Math.PI * (0.06 + Math.random() * 0.88);
+          const spd = 90 + Math.random() * 240;
+          this._spawnParticle({
+            kind: 'spark',
+            x: x + (Math.random() - 0.5) * w * 0.6,
+            y: y - 1,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 420,
+            drag: 0.96,
+            bounce: 0.25,
+            size: 1.6 + Math.random() * 2.0,
+            maxLife: 0.26 + Math.random() * 0.22,
+            color
+          });
+        }
+      } else if (effect === 'welding') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.25, color: '#FFB84D', life: 0, maxLife: 0.24 });
+        for (let i = 0; i < 28; i++) {
+          const ang = -Math.PI * (0.04 + Math.random() * 0.92);
+          const spd = 160 + Math.random() * 340;
+          this._spawnParticle({
+            kind: 'welding',
+            x: x + (Math.random() - 0.5) * w * 0.5,
+            y: y - 1,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 680,
+            drag: 0.985,
+            bounce: 0.48,
+            size: 1.5 + Math.random() * 2.2,
+            maxLife: 0.38 + Math.random() * 0.35,
+            color
+          });
+        }
+      } else if (effect === 'electric') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.65, color, life: 0, maxLife: 0.14 });
+        const bolts = 1 + (Math.random() < 0.55 ? 1 : 0);
+        for (let b = 0; b < bolts; b++) {
+          this._makeBolt(x, y, w, 75 + Math.random() * 85, color);
+        }
+        for (let i = 0; i < 12; i++) {
+          const ang = -Math.PI * (0.05 + Math.random() * 0.9);
+          const spd = 160 + Math.random() * 280;
+          this._spawnParticle({
+            kind: 'electric',
+            x: x + (Math.random() - 0.5) * w * 0.5,
+            y: y - 2,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 260,
+            drag: 0.92,
+            bounce: 0,
+            size: 1.1 + Math.random() * 1.2,
+            maxLife: 0.12 + Math.random() * 0.12,
+            color
+          });
+        }
+      } else if (effect === 'droplets') {
+        this.flashes.push({ kind: 'splash', x, y, r: w * 1.3, color, life: 0, maxLife: 0.34 });
+        for (let i = 0; i < 22; i++) {
+          const ang = -Math.PI * (0.08 + Math.random() * 0.84);
+          const spd = 120 + Math.random() * 260;
+          this._spawnParticle({
+            kind: 'droplet',
+            x: x + (Math.random() - 0.5) * w * 0.7,
+            y: y - 1,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 620,
+            drag: 0.985,
+            bounce: 0.18,
+            size: 2.0 + Math.random() * 2.6,
+            maxLife: 0.36 + Math.random() * 0.28,
+            color
+          });
+        }
+      } else if (effect === 'ripple') {
+        this.flashes.push({ kind: 'ripple', x, y, r: w * 2.1, color, life: 0, maxLife: 0.36 });
+        for (let i = 0; i < 12; i++) {
+          const ang = -Math.PI * (0.05 + Math.random() * 0.9);
+          const spd = 80 + Math.random() * 130;
+          this._spawnParticle({
+            kind: 'spark',
+            x,
+            y: y - 1,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 120,
+            drag: 0.95,
+            bounce: 0,
+            size: 1.5 + Math.random() * 1.5,
+            maxLife: 0.28 + Math.random() * 0.12,
+            color
+          });
+        }
+      } else if (effect === 'beam') {
+        this.flashes.push({ kind: 'beam', x, y, w, h: 110, color, life: 0, maxLife: 0.32 });
+        for (let i = 0; i < 16; i++) {
+          this._spawnParticle({
+            kind: 'beam',
+            x: x + (Math.random() - 0.5) * (w - 4),
+            y: y - Math.random() * 12,
+            vx: (Math.random() - 0.5) * 18,
+            vy: -(130 + Math.random() * 190),
+            grav: -40,
+            drag: 0.99,
+            bounce: 0,
+            size: 1.5 + Math.random() * 2.0,
+            maxLife: 0.30 + Math.random() * 0.22,
+            color
+          });
+        }
+      } else if (effect === 'flame') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.4, color: '#FF7B24', life: 0, maxLife: 0.28 });
+        for (let i = 0; i < 22; i++) {
+          this._spawnParticle({
+            kind: 'flame',
+            x: x + (Math.random() - 0.5) * w * 0.7,
+            y: y - 1,
+            vx: (Math.random() - 0.5) * 65,
+            vy: -(90 + Math.random() * 170),
+            grav: -160,
+            drag: 0.95,
+            bounce: 0,
+            size: 3.5 + Math.random() * 5.0,
+            maxLife: 0.30 + Math.random() * 0.26,
+            color
+          });
+        }
+      } else if (effect === 'stars') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.25, color, life: 0, maxLife: 0.25 });
+        for (let i = 0; i < 16; i++) {
+          const ang = -Math.PI * (0.08 + Math.random() * 0.84);
+          const spd = 110 + Math.random() * 210;
+          this._spawnParticle({
+            kind: 'star',
+            x: x + (Math.random() - 0.5) * w * 0.6,
+            y: y - 2,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 240,
+            drag: 0.96,
+            bounce: 0,
+            size: 3.5 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 12,
+            maxLife: 0.38 + Math.random() * 0.25,
+            color
+          });
+        }
+      } else if (effect === 'confetti') {
+        for (let i = 0; i < 24; i++) {
+          const ang = -Math.PI * (0.06 + Math.random() * 0.88);
+          const spd = 130 + Math.random() * 250;
+          this._spawnParticle({
+            kind: 'confetti',
+            x: x + (Math.random() - 0.5) * w * 0.6,
+            y: y - 2,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            grav: 320,
+            drag: 0.94,
+            bounce: 0.1,
+            size: 3.0 + Math.random() * 3.0,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 18,
+            maxLife: 0.55 + Math.random() * 0.35,
+            color: TRACK_PALETTE[Math.floor(Math.random() * TRACK_PALETTE.length)]
+          });
+        }
+      } else if (effect === 'smoke') {
+        for (let i = 0; i < 18; i++) {
+          this._spawnParticle({
+            kind: 'smoke',
+            x: x + (Math.random() - 0.5) * w * 0.65,
+            y: y - 2,
+            vx: (Math.random() - 0.5) * 42,
+            vy: -(55 + Math.random() * 85),
+            grav: -22,
+            drag: 0.975,
+            bounce: 0,
+            size: 6 + Math.random() * 7,
+            alphaMul: 0.14 + Math.random() * 0.12,
+            maxLife: 0.85 + Math.random() * 0.75,
+            color
+          });
+        }
+      } else if (effect === 'wisps') {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.6, color, life: 0, maxLife: 0.38 });
+        // Spawn 2 long silky curl-advected filament tendrils
+        for (let rb = 0; rb < 2; rb++) {
+          if (this.ribbons.length > 90) this.ribbons.shift();
+          const sx = x + (Math.random() - 0.5) * w * 0.6;
+          this.ribbons.push({
+            pts: [{ x: sx, y: y - 1 }],
+            vx: (Math.random() - 0.5) * 26,
+            vy: -(110 + Math.random() * 85),
+            life: 0,
+            maxLife: 1.65 + Math.random() * 0.85,
+            color
+          });
+        }
+        // Spawn 2 coherent line-sheet wavelets that shear into parallel-grained clouds
+        for (let c = 0; c < 2; c++) {
+          const baseVy = -(90 + Math.random() * 115);
+          const baseVx = (Math.random() - 0.5) * 32;
+          const clusterLife = 1.55 + Math.random() * 1.15;
+          const nCount = 65;
+          for (let i = 0; i < nCount; i++) {
+            const frac = (i / (nCount - 1)) - 0.5;
+            this._spawnParticle({
+              kind: 'wisp',
+              x: x + frac * w * 0.9 + (Math.random() - 0.5) * 3,
+              y: y - 1 - Math.random() * 4,
+              vx: baseVx + (Math.random() - 0.5) * 14,
+              vy: baseVy + (Math.random() - 0.5) * 18,
+              grav: -10,
+              drag: 0.992,
+              bounce: 0,
+              size: 0.85 + Math.random() * 1.1,
+              alphaMul: 0.22 + Math.random() * 0.22,
+              maxLife: clusterLife * (0.82 + Math.random() * 0.36),
+              color
+            });
+          }
+        }
+      }
+    }
+
+    emitSustain(effect, x, w, y, color, dt) {
+      if (effect === 'none') return;
+      const prob = dt * 60;
+      if (effect === 'welding' && Math.random() < prob * 0.65) {
+        const ang = -Math.PI * (0.12 + Math.random() * 0.76);
+        const spd = 120 + Math.random() * 220;
+        this._spawnParticle({
+          kind: 'welding',
+          x: x + (Math.random() - 0.5) * w * 0.5,
+          y: y - 1,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          grav: 650,
+          drag: 0.985,
+          bounce: 0.42,
+          size: 1.3 + Math.random() * 1.6,
+          maxLife: 0.28 + Math.random() * 0.24,
+          color
+        });
+      } else if (effect === 'electric' && Math.random() < prob * 0.085) {
+        this.flashes.push({ kind: 'glow', x, y, r: w * 1.4, color, life: 0, maxLife: 0.11 });
+        this._makeBolt(x, y, w, 60 + Math.random() * 75, color);
+      } else if (effect === 'spark' && Math.random() < prob * 0.45) {
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = 70 + Math.random() * 140;
+        this._spawnParticle({
+          kind: 'spark',
+          x: x + (Math.random() - 0.5) * w * 0.6,
+          y: y - 1,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          grav: 360,
+          drag: 0.96,
+          bounce: 0,
+          size: 1.4 + Math.random() * 1.5,
+          maxLife: 0.22 + Math.random() * 0.16,
+          color
+        });
+      } else if (effect === 'droplets' && Math.random() < prob * 0.35) {
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = 80 + Math.random() * 140;
+        this._spawnParticle({
+          kind: 'droplet',
+          x: x + (Math.random() - 0.5) * w * 0.6,
+          y: y - 1,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          grav: 580,
+          drag: 0.985,
+          bounce: 0.15,
+          size: 1.8 + Math.random() * 1.8,
+          maxLife: 0.26 + Math.random() * 0.18,
+          color
+        });
+      } else if (effect === 'beam' && Math.random() < prob * 0.55) {
+        this._spawnParticle({
+          kind: 'beam',
+          x: x + (Math.random() - 0.5) * (w - 4),
+          y: y - 2,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(120 + Math.random() * 160),
+          grav: -30,
+          drag: 0.99,
+          bounce: 0,
+          size: 1.4 + Math.random() * 1.8,
+          maxLife: 0.25 + Math.random() * 0.18,
+          color
+        });
+      } else if (effect === 'flame' && Math.random() < prob * 0.6) {
+        this._spawnParticle({
+          kind: 'flame',
+          x: x + (Math.random() - 0.5) * w * 0.65,
+          y: y - 1,
+          vx: (Math.random() - 0.5) * 45,
+          vy: -(80 + Math.random() * 120),
+          grav: -140,
+          drag: 0.95,
+          bounce: 0,
+          size: 3.0 + Math.random() * 4.0,
+          maxLife: 0.24 + Math.random() * 0.20,
+          color
+        });
+      } else if (effect === 'stars' && Math.random() < prob * 0.3) {
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = 80 + Math.random() * 140;
+        this._spawnParticle({
+          kind: 'star',
+          x: x + (Math.random() - 0.5) * w * 0.6,
+          y: y - 2,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          grav: 200,
+          drag: 0.96,
+          bounce: 0,
+          size: 3.0 + Math.random() * 3.5,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 10,
+          maxLife: 0.28 + Math.random() * 0.20,
+          color
+        });
+      } else if (effect === 'smoke') {
+        const count = Math.random() < prob * 0.85 ? 2 : 1;
+        for (let c = 0; c < count; c++) {
+          this._spawnParticle({
+            kind: 'smoke',
+            x: x + (Math.random() - 0.5) * w * 0.6,
+            y: y - 2,
+            vx: (Math.random() - 0.5) * 28,
+            vy: -(50 + Math.random() * 70),
+            grav: -18,
+            drag: 0.978,
+            bounce: 0,
+            size: 6 + Math.random() * 6,
+            alphaMul: 0.11 + Math.random() * 0.11,
+            maxLife: 0.90 + Math.random() * 0.85,
+            color
+          });
+        }
+      } else if (effect === 'wisps') {
+        if (Math.random() < prob * 0.22) {
+          this.flashes.push({ kind: 'glow', x, y, r: w * 1.35, color, life: 0, maxLife: 0.26 });
+        }
+        if (Math.random() < prob * 0.10 && this.ribbons.length < 90) {
+          this.ribbons.push({
+            pts: [{ x: x + (Math.random() - 0.5) * w * 0.55, y: y - 1 }],
+            vx: (Math.random() - 0.5) * 20,
+            vy: -(100 + Math.random() * 75),
+            life: 0,
+            maxLife: 1.45 + Math.random() * 0.85,
+            color
+          });
+        }
+        const waveX = x + Math.sin(this.simTime * 4.6 + x * 0.05) * w * 0.4;
+        const count = Math.max(5, Math.round(prob * 10));
+        for (let c = 0; c < count; c++) {
+          this._spawnParticle({
+            kind: 'wisp',
+            x: waveX + (Math.random() - 0.5) * 7,
+            y: y - 1 - Math.random() * 4,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -(85 + Math.random() * 95),
+            grav: -10,
+            drag: 0.992,
+            bounce: 0,
+            size: 0.85 + Math.random() * 1.15,
+            alphaMul: 0.19 + Math.random() * 0.20,
+            maxLife: 1.35 + Math.random() * 1.25,
+            color
+          });
+        }
+      }
+    }
+
+    update(dt, floorY) {
+      this.simTime += dt;
+      const dragPow = dt * 60;
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const p = this.particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          this.particles.splice(i, 1);
+          continue;
+        }
+        p.prevX = p.x;
+        p.prevY = p.y;
+        const d = Math.pow(p.drag, dragPow);
+        if (p.kind === 'wisp') {
+          const [cx, cy] = this._curl(p.x, p.y, this.simTime);
+          p.vx = p.vx * d + cx * dt;
+          p.vy = p.vy * d + (p.grav + cy) * dt;
+        } else if (p.kind === 'smoke') {
+          const [cx, cy] = this._curl(p.x, p.y, this.simTime * 0.65);
+          p.vx = p.vx * d + cx * 0.35 * dt;
+          p.vy = p.vy * d + (p.grav + cy * 0.25) * dt;
+        } else {
+          p.vx *= d;
+          p.vy = p.vy * d + p.grav * dt;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.vrot) p.rot = (p.rot || 0) + p.vrot * dt;
+        if (p.y > floorY) {
+          if (p.bounce > 0 && Math.abs(p.vy) > 25) {
+            p.y = floorY - (p.y - floorY) * p.bounce;
+            p.vy = -Math.abs(p.vy) * p.bounce;
+            p.vx *= 0.8;
+          } else {
+            p.y = floorY;
+          }
+        }
+      }
+      for (let i = this.ribbons.length - 1; i >= 0; i--) {
+        const rb = this.ribbons[i];
+        rb.life += dt;
+        if (rb.life >= rb.maxLife) {
+          this.ribbons.splice(i, 1);
+          continue;
+        }
+        const head = rb.pts[rb.pts.length - 1];
+        const [cx, cy] = this._curl(head.x, head.y, this.simTime);
+        rb.vx = rb.vx * 0.96 + cx * dt;
+        rb.vy = rb.vy * 0.98 + (cy - 18) * dt;
+        rb.pts.push({ x: head.x + rb.vx * dt, y: head.y + rb.vy * dt });
+        if (rb.pts.length > 22) rb.pts.shift();
+      }
+      for (let i = this.flashes.length - 1; i >= 0; i--) {
+        this.flashes[i].life += dt;
+        if (this.flashes[i].life >= this.flashes[i].maxLife) {
+          this.flashes.splice(i, 1);
+        }
+      }
+      for (let i = this.bolts.length - 1; i >= 0; i--) {
+        this.bolts[i].life += dt;
+        if (this.bolts[i].life >= this.bolts[i].maxLife) {
+          this.bolts.splice(i, 1);
+        }
+      }
+    }
+
+    draw(ctx, floorY) {
+      if (this.flashes.length === 0 && this.particles.length === 0 && this.bolts.length === 0 && this.ribbons.length === 0) return;
+
+      // 1. Additive glows, beams, ripples, sparks, welding, electric, wispy ribbons
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (const f of this.flashes) {
+        const p = f.life / f.maxLife;
+        const alpha = 1 - p;
+        const [r, g, b] = hexToRgb(f.color);
+        if (f.kind === 'glow') {
+          // Soft circular orb-like halo
+          const rad = f.r * (0.75 + p * 0.55);
+          const grad = ctx.createRadialGradient(f.x, floorY, 0, f.x, floorY, rad);
+          grad.addColorStop(0, `rgba(255,255,255,${alpha * 0.78})`);
+          grad.addColorStop(0.28, `rgba(${Math.round(r * 0.4 + 150)},${Math.round(g * 0.4 + 150)},${Math.round(b * 0.4 + 150)},${alpha * 0.48})`);
+          grad.addColorStop(0.65, `rgba(${r},${g},${b},${alpha * 0.18})`);
+          grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(f.x - rad, floorY - rad, rad * 2, rad);
+        } else if (f.kind === 'ripple') {
+          const rad1 = f.r * (0.2 + p * 0.95);
+          const rad2 = f.r * (0.1 + p * 0.6);
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha * 0.95})`;
+          ctx.lineWidth = 3 * (1 - p * 0.5);
+          ctx.beginPath();
+          ctx.arc(f.x, floorY, rad1, Math.PI, 0);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.7})`;
+          ctx.lineWidth = 1.8 * (1 - p * 0.5);
+          ctx.beginPath();
+          ctx.arc(f.x, floorY, rad2, Math.PI, 0);
+          ctx.stroke();
+        } else if (f.kind === 'beam') {
+          const bh = f.h * (1 - p * 0.25);
+          const bw = Math.max(6, f.w);
+          const bx = f.x - bw / 2;
+          const grad = ctx.createLinearGradient(0, floorY, 0, floorY - bh);
+          grad.addColorStop(0, `rgba(255,255,255,${alpha})`);
+          grad.addColorStop(0.25, `rgba(${r},${g},${b},${alpha * 0.85})`);
+          grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(bx, floorY - bh, bw, bh);
+        }
+      }
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'miter';
+      for (const b of this.bolts) {
+        const p = b.life / b.maxLife;
+        // Sudden initial flash -> sharp dip -> return-stroke restrike -> smooth ionized decay
+        let env;
+        if (p < 0.10) {
+          env = 1.0;
+        } else if (p < 0.20) {
+          env = b.restrike ? 0.18 : 0.72;
+        } else if (p < 0.32 && b.restrike) {
+          env = 0.88;
+        } else {
+          const tail = Math.max(0, 1 - (p - (b.restrike ? 0.32 : 0.10)) / (b.restrike ? 0.68 : 0.90));
+          env = tail * tail;
+        }
+        if (env <= 0.01) continue;
+
+        const [cr, cg, cb] = hexToRgb(b.color);
+        const branchAlpha = env * Math.max(0, 1 - p * 1.35);
+
+        const drawChain = (pts, a, lwGlow, lwMid, lwCore) => {
+          if (a <= 0.01) return;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let s = 1; s < pts.length; s++) {
+            ctx.lineTo(pts[s].x, pts[s].y);
+          }
+          ctx.strokeStyle = `rgba(${cr},${cg},${cb},${a * 0.22})`;
+          ctx.lineWidth = lwGlow;
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(${Math.round(cr * 0.5 + 127)},${Math.round(cg * 0.5 + 127)},${Math.round(cb * 0.5 + 127)},${a * 0.72})`;
+          ctx.lineWidth = lwMid;
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(255,255,255,${a})`;
+          ctx.lineWidth = lwCore;
+          ctx.stroke();
+        };
+
+        for (const br of b.branches) drawChain(br, branchAlpha * 0.8, 5.0, 1.8, 0.65);
+        drawChain(b.pts, env, 9.5, 3.2, 1.25);
+      }
+
+      // Silky fluid filament ribbons
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const rb of this.ribbons) {
+        if (rb.pts.length < 2) continue;
+        const p = rb.life / rb.maxLife;
+        const alpha = Math.sin(Math.min(1, p) * Math.PI) * 0.32;
+        if (alpha <= 0.01) continue;
+        const [cr, cg, cb] = hexToRgb(rb.color);
+        ctx.strokeStyle = `rgba(${Math.round(cr * 0.45 + 140)},${Math.round(cg * 0.45 + 140)},${Math.round(cb * 0.45 + 140)},${alpha})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(rb.pts[0].x, rb.pts[0].y);
+        for (let k = 1; k < rb.pts.length; k++) {
+          ctx.lineTo(rb.pts[k].x, rb.pts[k].y);
+        }
+        ctx.stroke();
+      }
+
+      for (const pt of this.particles) {
+        if (pt.kind === 'droplet' || pt.kind === 'confetti' || pt.kind === 'smoke') continue;
+        const p = pt.life / pt.maxLife;
+        const alpha = 1 - p;
+        const [r, g, b] = hexToRgb(pt.color);
+
+        if (pt.kind === 'welding') {
+          ctx.strokeStyle = p < 0.35
+            ? `rgba(255,250,220,${alpha})`
+            : (p < 0.7 ? `rgba(255,175,50,${alpha})` : `rgba(${r},${g},${b},${alpha})`);
+          ctx.lineWidth = pt.size * (1 - p * 0.3);
+          ctx.beginPath();
+          ctx.moveTo(pt.prevX, pt.prevY);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        } else if (pt.kind === 'electric') {
+          ctx.strokeStyle = `rgba(220,245,255,${alpha})`;
+          ctx.lineWidth = pt.size;
+          ctx.beginPath();
+          ctx.moveTo(pt.prevX, pt.prevY);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        } else if (pt.kind === 'flame') {
+          const rad = pt.size * (1 - p * 0.75);
+          ctx.fillStyle = p < 0.25
+            ? `rgba(255,248,200,${alpha * 0.9})`
+            : (p < 0.6 ? `rgba(255,140,30,${alpha * 0.85})` : `rgba(${r},${g},${b},${alpha * 0.7})`);
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, Math.max(0.8, rad), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pt.kind === 'star') {
+          const sz = pt.size * (1 - p * 0.5);
+          const rot = pt.rot || 0;
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(rot);
+          ctx.strokeStyle = p < 0.35 ? `rgba(255,255,255,${alpha})` : `rgba(${r},${g},${b},${alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-sz, 0); ctx.lineTo(sz, 0);
+          ctx.moveTo(0, -sz); ctx.lineTo(0, sz);
+          ctx.stroke();
+          ctx.restore();
+        } else if (pt.kind === 'wisp') {
+          const a = Math.sin(Math.min(1, p) * Math.PI) * (pt.alphaMul || 0.25);
+          const mr = Math.round(r * 0.35 + 165);
+          const mg = Math.round(g * 0.35 + 165);
+          const mb = Math.round(b * 0.35 + 165);
+          ctx.strokeStyle = `rgba(${mr},${mg},${mb},${a})`;
+          ctx.lineWidth = pt.size;
+          ctx.beginPath();
+          ctx.moveTo(pt.prevX, pt.prevY);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        } else {
+          // spark & beam motes
+          ctx.strokeStyle = p < 0.3 ? `rgba(255,255,255,${alpha})` : `rgba(${r},${g},${b},${alpha})`;
+          ctx.lineWidth = pt.size * (1 - p * 0.4);
+          ctx.beginPath();
+          ctx.moveTo(pt.prevX, pt.prevY);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+
+      // 2. Non-additive smoke, confetti, glossy water droplets & splash rings
+      for (const pt of this.particles) {
+        if (pt.kind === 'smoke') {
+          const p = pt.life / pt.maxLife;
+          const alpha = Math.sin(Math.min(1, p) * Math.PI) * (pt.alphaMul || 0.16);
+          if (alpha <= 0.005) continue;
+          const [r, g, b] = hexToRgb(pt.color);
+          const rad = pt.size * (0.7 + p * 2.5);
+          const sr = Math.round(r * 0.22 + 165);
+          const sg = Math.round(g * 0.22 + 168);
+          const sb = Math.round(b * 0.22 + 174);
+          const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, rad);
+          grad.addColorStop(0, `rgba(${sr},${sg},${sb},${alpha})`);
+          grad.addColorStop(0.5, `rgba(${sr},${sg},${sb},${alpha * 0.45})`);
+          grad.addColorStop(1, `rgba(${sr},${sg},${sb},0)`);
+          ctx.fillStyle = grad;
+          ctx.fillRect(pt.x - rad, pt.y - rad, rad * 2, rad * 2);
+        } else if (pt.kind === 'confetti') {
+          const p = pt.life / pt.maxLife;
+          const alpha = 1 - p * 0.75;
+          const [r, g, b] = hexToRgb(pt.color);
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot || 0);
+          ctx.scale(1, Math.cos((pt.rot || 0) * 1.7));
+          ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+          ctx.fillRect(-pt.size, -pt.size * 0.55, pt.size * 2, pt.size * 1.1);
+          ctx.restore();
+        }
+      }
+      for (const f of this.flashes) {
+        if (f.kind !== 'splash') continue;
+        const p = f.life / f.maxLife;
+        const alpha = 1 - p;
+        const [r, g, b] = hexToRgb(f.color);
+        const rad = f.r * (0.25 + p * 0.95);
+        ctx.strokeStyle = `rgba(${r},${g},${b},${alpha * 0.8})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(f.x, floorY - 1, rad, Math.max(2, rad * 0.26), 0, Math.PI, 0);
+        ctx.stroke();
+      }
+
+      for (const pt of this.particles) {
+        if (pt.kind !== 'droplet') continue;
+        const p = pt.life / pt.maxLife;
+        const alpha = 1 - p * 0.85;
+        const [r, g, b] = hexToRgb(pt.color);
+        const rad = pt.size * (1 - p * 0.25);
+
+        // Teardrop / velocity-stretched droplet
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp rim & white specular highlight
+        ctx.strokeStyle = `rgba(255,255,255,${alpha * 0.45})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255,255,255,${alpha * 0.95})`;
+        ctx.beginPath();
+        ctx.arc(pt.x - rad * 0.32, pt.y - rad * 0.32, Math.max(0.6, rad * 0.36), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  const particleSystem = new ParticleSystem();
+
+  // === WEBGL SHADER OVERLAY (REALISTIC FLAME & SMOKE) ===
+  class ShaderEffectOverlay {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+      this.emitters = new Map(); // midi -> { x, w, colorRgb, intensity, seed, active }
+      this.program = null;
+      this.uniforms = {};
+      if (this.gl) this._init();
+    }
+
+    _init() {
+      const gl = this.gl;
+      const vsSrc = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        varying vec2 v_uv;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform int u_mode; // 0 = flame, 1 = smoke
+        uniform int u_count;
+        uniform vec4 u_emitters[20]; // xNorm, wNorm, intensity, seed
+        uniform vec3 u_colors[20];
+        uniform float u_rise[20];
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * noise(p);
+            p = rot * p * 2.03;
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          if (u_mode == 2) {
+            // === WISPS HORIZON FOG & LUMINOUS SMOKE STRIP ===
+            if (v_uv.y > 0.14) {
+              gl_FragColor = vec4(0.0);
+              return;
+            }
+            float aspect = u_res.x / max(1.0, u_res.y);
+            vec2 iso = vec2(v_uv.x * aspect, v_uv.y) * 16.0;
+            vec2 curl = vec2(
+              fbm(iso + vec2(u_time * 0.18, -u_time * 0.45)) - 0.5,
+              fbm(iso + vec2(3.7, -u_time * 0.55)) - 0.5
+            );
+            float fogNoise = fbm(iso * 1.4 + curl * 1.6 - vec2(u_time * 0.12, u_time * 0.72));
+            float baseGlow = exp(-v_uv.y * 55.0) * 0.42;
+            float wispyFog = smoothstep(0.32, 0.78, fogNoise) * exp(-v_uv.y * 24.0) * 0.36;
+
+            vec3 boostCol = vec3(0.0);
+            float boostA = 0.0;
+            for (int i = 0; i < 20; i++) {
+              if (i >= u_count) break;
+              vec4 em = u_emitters[i];
+              float dx = v_uv.x - em.x;
+              float fw = max(0.012, em.y);
+              if (abs(dx) > fw * 3.5) continue;
+              float local = exp(-abs(dx) / (fw * 1.35)) * exp(-v_uv.y * 18.0) * em.z;
+              float localSmoke = local * (0.35 + 0.85 * fogNoise) * 0.55;
+              boostCol += mix(vec3(0.95, 0.96, 1.0), u_colors[i], 0.35) * localSmoke;
+              boostA += localSmoke;
+            }
+
+            float a = clamp(baseGlow + wispyFog + boostA, 0.0, 0.85);
+            vec3 col = vec3(0.86, 0.88, 1.0) * (baseGlow + wispyFog) + boostCol;
+            gl_FragColor = vec4(col, a);
+            return;
+          }
+
+          if (u_count == 0) {
+            gl_FragColor = vec4(0.0);
+            return;
+          }
+
+          float maxH = (u_mode == 0) ? 0.58 : 0.68;
+          if (v_uv.y > maxH) {
+            gl_FragColor = vec4(0.0);
+            return;
+          }
+
+          vec3 totalCol = vec3(0.0);
+          float totalAlpha = 0.0;
+
+          for (int i = 0; i < 20; i++) {
+            if (i >= u_count) break;
+            vec4 em = u_emitters[i];
+            float fx = em.x;
+            float fw = max(0.012, em.y);
+            float inten = em.z;
+            float seed = em.w;
+
+            float maxDx = fw * ((u_mode == 0) ? 2.8 : 4.2);
+            float dx = v_uv.x - fx;
+            if (abs(dx) > maxDx) continue;
+            float rise = u_rise[i];
+
+            // Per-key organic varying height (no flat ceiling)
+            float hRand = 0.65 + 0.75 * hash(vec2(seed, 3.17));
+            float hPulse = 0.85 + 0.30 * sin(u_time * 3.1 + seed * 1.7);
+
+            if (u_mode == 0) {
+              // === VOLUMETRIC TURBULENT FLAME ===
+              float emH = (0.18 + inten * 0.24) * hRand * hPulse * smoothstep(0.0, 0.22, rise);
+              float yNorm = v_uv.y / max(0.02, emH);
+              if (yNorm > 1.35) continue;
+
+              vec2 p = vec2((dx / fw) * 1.1, yNorm * 2.5);
+              float t = u_time * 4.1 + seed;
+              float n1 = fbm(p + vec2(0.0, -t));
+              float n2 = fbm(p * 2.1 + vec2((n1 - 0.5) * 1.3, -t * 1.4));
+
+              float sway = (n1 - 0.5) * 0.85 * yNorm;
+              float taper = mix(1.1, 0.12, clamp(yNorm * 0.85, 0.0, 1.0));
+              float shape = 1.0 - smoothstep(0.0, taper, abs((dx / fw) - sway));
+
+              // Noise-warped tip cutoff so every tongue licks to a different height
+              float warpedY = yNorm - (n2 - 0.35) * 0.55;
+              float heightFade = 1.0 - smoothstep(0.10, 1.05, warpedY);
+              float heat = shape * heightFade * (0.42 + 1.15 * n2) * inten;
+              heat = clamp(heat * 1.5, 0.0, 1.0);
+
+              if (heat > 0.02) {
+                vec3 baseTint = mix(vec3(1.0, 0.24, 0.03), u_colors[i], 0.30);
+                vec3 col = mix(baseTint, vec3(1.0, 0.64, 0.10), smoothstep(0.16, 0.56, heat));
+                col = mix(col, vec3(1.0, 0.98, 0.88), smoothstep(0.60, 0.90, heat));
+                float a = smoothstep(0.03, 0.38, heat) * 0.94;
+                totalCol += col * a;
+                totalAlpha = max(totalAlpha, a);
+              }
+            } else {
+              // === ISOTROPIC RISING CURLING SMOKE ===
+              float emH = (0.28 + 0.22 * hRand) * rise;
+              float yNorm = v_uv.y / max(0.015, emH);
+              if (yNorm >= 1.0) continue;
+
+              float aspect = u_res.x / max(1.0, u_res.y);
+              vec2 iso = vec2(dx * aspect, v_uv.y) * 14.0;
+              float t = u_time * 0.95 + seed;
+              vec2 curl = vec2(
+                fbm(iso + vec2(0.0, -t * 0.7)) - 0.5,
+                fbm(iso + vec2(5.2, -t * 0.8)) - 0.5
+              );
+              float plume = fbm(iso * 1.45 + curl * 2.1 - vec2(0.0, t * 1.15));
+
+              float spread = 0.75 + yNorm * 1.75;
+              float sway = curl.x * 0.85 * yNorm;
+              float radial = 1.0 - smoothstep(0.0, spread, abs((dx / fw) - sway));
+              float topSoft = 1.0 - smoothstep(0.18, 0.98, yNorm);
+              float vFade = smoothstep(0.0, 0.06, yNorm) * topSoft * topSoft;
+              float density = radial * vFade * smoothstep(0.26, 0.78, plume) * inten * 0.55;
+
+              if (density > 0.008) {
+                vec3 smokeBase = mix(vec3(0.45, 0.48, 0.52), u_colors[i] * 0.35 + vec3(0.42), (1.0 - yNorm) * 0.45);
+                vec3 smokeLit = mix(smokeBase, vec3(0.86, 0.89, 0.92), plume * 0.65);
+                totalCol += smokeLit * density;
+                totalAlpha = clamp(totalAlpha + density, 0.0, 0.72);
+              }
+            }
+          }
+
+          gl_FragColor = vec4(totalCol, totalAlpha);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      };
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      this.program = prog;
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      this.uniforms = {
+        res: gl.getUniformLocation(prog, 'u_res'),
+        time: gl.getUniformLocation(prog, 'u_time'),
+        mode: gl.getUniformLocation(prog, 'u_mode'),
+        count: gl.getUniformLocation(prog, 'u_count'),
+        emitters: gl.getUniformLocation(prog, 'u_emitters'),
+        colors: gl.getUniformLocation(prog, 'u_colors'),
+        rise: gl.getUniformLocation(prog, 'u_rise')
+      };
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
+
+    trigger(midi, xNorm, wNorm, colorHex) {
+      let em = this.emitters.get(midi);
+      const [r, g, b] = hexToRgb(colorHex);
+      if (!em) {
+        em = {
+          x: xNorm,
+          w: wNorm,
+          color: [r / 255, g / 255, b / 255],
+          intensity: 0.25,
+          rise: 0.04,
+          seed: (midi * 13.37) % 100,
+          active: true
+        };
+        this.emitters.set(midi, em);
+      } else {
+        em.x = xNorm;
+        em.w = wNorm;
+        em.color = [r / 255, g / 255, b / 255];
+        em.active = true;
+      }
+    }
+
+    beginFrame() {
+      for (const em of this.emitters.values()) {
+        em.active = false;
+      }
+    }
+
+    render(dt, nowSec, mode) {
+      if (!this.gl || !this.program) return;
+      const gl = this.gl;
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+
+      if (mode !== 'flame' && mode !== 'smoke' && mode !== 'wisps') {
+        this.emitters.clear();
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        return;
+      }
+
+      const emitterArr = new Float32Array(20 * 4);
+      const colorArr = new Float32Array(20 * 3);
+      const riseArr = new Float32Array(20);
+      let count = 0;
+
+      for (const [midi, em] of this.emitters.entries()) {
+        if (em.active) {
+          em.intensity = Math.min(1.0, em.intensity + dt * 7.5);
+          em.rise = Math.min(1.0, em.rise + dt * (mode === 'flame' ? 4.5 : 1.05));
+        } else {
+          em.intensity -= dt * (mode === 'flame' ? 2.6 : (mode === 'wisps' ? 3.2 : 1.3));
+          em.rise = Math.min(1.15, em.rise + dt * 0.45);
+          if (em.intensity <= 0.01) {
+            this.emitters.delete(midi);
+            continue;
+          }
+        }
+        if (count < 20) {
+          emitterArr[count * 4 + 0] = em.x;
+          emitterArr[count * 4 + 1] = em.w;
+          emitterArr[count * 4 + 2] = em.intensity;
+          emitterArr[count * 4 + 3] = em.seed;
+          colorArr[count * 3 + 0] = em.color[0];
+          colorArr[count * 3 + 1] = em.color[1];
+          colorArr[count * 3 + 2] = em.color[2];
+          riseArr[count] = em.rise;
+          count++;
+        }
+      }
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (count === 0 && mode !== 'wisps') return;
+
+      gl.useProgram(this.program);
+      gl.uniform2f(this.uniforms.res, this.canvas.width, this.canvas.height);
+      gl.uniform1f(this.uniforms.time, nowSec);
+      gl.uniform1i(this.uniforms.mode, mode === 'flame' ? 0 : (mode === 'smoke' ? 1 : 2));
+      gl.uniform1i(this.uniforms.count, count);
+      gl.uniform4fv(this.uniforms.emitters, emitterArr);
+      gl.uniform3fv(this.uniforms.colors, colorArr);
+      gl.uniform1fv(this.uniforms.rise, riseArr);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+  }
+
+  const shaderOverlay = new ShaderEffectOverlay(fxCanvas);
+  let lastFrameMs = performance.now();
+
+  // === MAIN RENDER LOOP (60fps) ===
+  function renderFrame() {
+    const nowMs = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastFrameMs) / 1000));
+    lastFrameMs = nowMs;
+
+    if (!state.song) {
+      requestAnimationFrame(renderFrame);
+      return;
+    }
+
+    const song = state.song;
+    if (state.playing && !state.practiceWaiting && synth.ctx) {
+      state.songTime = state.anchorSongTime + (synth.ctx.currentTime - state.anchorAudioTime) * state.tempoScale;
+    }
+
+    const t = state.songTime;
+    const windowSec = NOTE_LOOKAHEAD_BASE / state.zoomScale;
+    const pxPerSec = stageH / windowSec;
+    const windowEnd = t + windowSec;
+
+    // 1. Falling-notes canvas
+    const nctx = notesCanvas.getContext('2d');
+    nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nctx.drawImage(bgStaticCanvas, 0, 0, stageW, stageH);
+
+    // Measure lines & numbers
+    nctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    nctx.fillStyle = '#7A7A7A';
+    nctx.font = '500 11px Inter, system-ui, sans-serif';
+    nctx.textAlign = 'left';
+    nctx.textBaseline = 'bottom';
+    nctx.lineWidth = 1;
+
+    for (let i = 0; i < song.measures.length; i++) {
+      const m = song.measures[i];
+      if (m.time < t) continue;
+      if (m.time > windowEnd) break;
+      const y = Math.round(stageH - (m.time - t) * pxPerSec) + 0.5;
+      nctx.beginPath();
+      nctx.moveTo(0, y);
+      nctx.lineTo(stageW, y);
+      nctx.stroke();
+      nctx.fillText(String(m.bar), 6, y - 3);
+    }
+
+    // Visible notes via binary search
+    const startIdx = lowerBoundNotes(song.allNotes, t - song.maxDuration - 0.05);
+    const activePitchColors = new Map(); // midi -> color
+    const currentAutoSet = new Set();
+    shaderOverlay.beginFrame();
+
+    for (let i = startIdx; i < song.allNotes.length; i++) {
+      const n = song.allNotes[i];
+      if (n.start > windowEnd) break;
+      if (n.end < t) continue;
+
+      const tr = song.tracks[n.trackIdx];
+      if (!tr.visible) continue;
+      if (state.scaleRoot >= 0 && state.scaleOnly && !isPitchInScale(n.pitch)) continue;
+
+      const g = state.keyGeom.get(n.pitch);
+      if (!g) continue;
+
+      const noteColor = g.isBlack ? adjustHex(tr.color, 0.65) : tr.color;
+      const leftBright = lightenHex(noteColor, 0.22);
+      const rightDark = adjustHex(noteColor, 0.76);
+      const topHighlight = lightenHex(noteColor, 0.42);
+      const bottomShadow = adjustHex(noteColor, 0.58);
+
+      // Check active hit
+      if (n.start <= t && t < n.end) {
+        activePitchColors.set(n.pitch, tr.color);
+        const keyId = `${n.trackIdx}:${n.pitch}:${n.start}`;
+        currentAutoSet.add(keyId);
+        if (state.dropEffect === 'flame' || state.dropEffect === 'smoke' || state.dropEffect === 'wisps') {
+          shaderOverlay.trigger(n.pitch, (g.x + g.w / 2) / stageW, g.w / stageW, tr.color);
+        }
+        if (!state.activeAutoNotes.has(keyId)) {
+          if (state.dropEffect === 'flame') {
+            particleSystem.emitBurst('welding', g.x + g.w / 2, g.w, stageH, tr.color);
+          } else {
+            particleSystem.emitBurst(state.dropEffect, g.x + g.w / 2, g.w, stageH, tr.color);
+          }
+        } else if (state.dropEffect !== 'flame') {
+          particleSystem.emitSustain(state.dropEffect, g.x + g.w / 2, g.w, stageH, tr.color, dt);
+        }
+      }
+
+      const bottomY = stageH - (n.start - t) * pxPerSec;
+      const noteH = Math.max(5, n.dur * pxPerSec);
+      const topY = bottomY - noteH;
+      const rx = g.x + 1;
+      const rw = Math.max(2, g.w - 2);
+      const r = Math.min(3, rw / 2, noteH / 2);
+
+      // 3D cylindrical/bevelled rounded rect body
+      const bodyGrad = nctx.createLinearGradient(rx, 0, rx + rw, 0);
+      bodyGrad.addColorStop(0, leftBright);
+      bodyGrad.addColorStop(0.28, lightenHex(noteColor, 0.1));
+      bodyGrad.addColorStop(0.75, noteColor);
+      bodyGrad.addColorStop(1, rightDark);
+      nctx.fillStyle = bodyGrad;
+      nctx.beginPath();
+      nctx.roundRect(rx, topY, rw, noteH, r);
+      nctx.fill();
+
+      // Inner top specular highlight & bottom bevel lip
+      nctx.fillStyle = topHighlight;
+      nctx.fillRect(rx + 1, topY + 0.5, Math.max(0, rw - 2), 1.5);
+      nctx.fillStyle = bottomShadow;
+      nctx.fillRect(rx + 1, bottomY - 2.5, Math.max(0, rw - 2), 2);
+
+      // Crisp 1px outer edge for 3D separation
+      nctx.strokeStyle = 'rgba(0, 0, 0, 0.42)';
+      nctx.lineWidth = 1;
+      nctx.beginPath();
+      nctx.roundRect(rx + 0.5, topY + 0.5, Math.max(1, rw - 1), Math.max(1, noteH - 1), r);
+      nctx.stroke();
+    }
+    state.activeAutoNotes = currentAutoSet;
+
+    // Emit sustain effects for manually held keys (mouse / keyboard / MIDI)
+    for (const midi of state.userHeldNotes.keys()) {
+      const g = state.keyGeom.get(midi);
+      if (!g) continue;
+      if (state.dropEffect === 'flame' || state.dropEffect === 'smoke' || state.dropEffect === 'wisps') {
+        shaderOverlay.trigger(midi, (g.x + g.w / 2) / stageW, g.w / stageW, USER_KEY_COLOR);
+      }
+      if (state.dropEffect !== 'flame') {
+        particleSystem.emitSustain(state.dropEffect, g.x + g.w / 2, g.w, stageH, USER_KEY_COLOR, dt);
+      }
+    }
+
+    // Continuous luminous edge horizon in Wisps mode
+    if (state.dropEffect === 'wisps') {
+      nctx.save();
+      nctx.globalCompositeOperation = 'lighter';
+      const rimGrad = nctx.createLinearGradient(0, stageH - 10, 0, stageH);
+      rimGrad.addColorStop(0, 'rgba(220, 225, 255, 0)');
+      rimGrad.addColorStop(0.65, 'rgba(235, 238, 255, 0.18)');
+      rimGrad.addColorStop(1, 'rgba(255, 255, 255, 0.52)');
+      nctx.fillStyle = rimGrad;
+      nctx.fillRect(0, stageH - 10, stageW, 10);
+      nctx.restore();
+    }
+
+    // Update & render particle system + WebGL shader overlay at keyboard top edge
+    particleSystem.update(dt, stageH);
+    particleSystem.draw(nctx, stageH);
+    shaderOverlay.render(dt, nowMs / 1000, state.dropEffect);
+    if (!trackPanel.classList.contains('hidden')) {
+      renderCarouselPreviews(dt, nowMs / 1000);
+    }
+
+    // Key signature text in bottom-left corner
+    if (song.keySignature) {
+      nctx.fillStyle = '#8C8C8C';
+      nctx.font = '500 12px Inter, system-ui, sans-serif';
+      nctx.textAlign = 'left';
+      nctx.textBaseline = 'bottom';
+      nctx.fillText(song.keySignature, 8, stageH - 8);
+    }
+
+    // 2. Keyboard canvas
+    const kctx = keyboardCanvas.getContext('2d');
+    kctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    kctx.drawImage(kbStaticCanvas, 0, 0, kbW, kbH);
+
+    // Overlay lit white keys
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (!g || g.isBlack) continue;
+      const col = state.userHeldNotes.has(m) ? USER_KEY_COLOR : activePitchColors.get(m);
+      if (col) drawWhiteKey(kctx, g, m, col);
+    }
+    // Re-draw black keys that overlap lit white keys or are lit themselves
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (!g || !g.isBlack) continue;
+      const col = state.userHeldNotes.has(m)
+        ? USER_KEY_COLOR
+        : (activePitchColors.get(m) ? adjustHex(activePitchColors.get(m), 0.75) : null);
+      const leftLit = activePitchColors.has(m - 1) || state.userHeldNotes.has(m - 1);
+      const rightLit = activePitchColors.has(m + 1) || state.userHeldNotes.has(m + 1);
+      if (col || leftLit || rightLit) {
+        drawBlackKey(kctx, g, col);
+      }
+    }
+
+    // Dim out-of-scale keys when a scale is selected
+    if (state.scaleRoot >= 0) {
+      kctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+      for (let m = state.lowMidi; m <= state.highMidi; m++) {
+        if (isPitchInScale(m)) continue;
+        const g = state.keyGeom.get(m);
+        if (!g || g.isBlack) continue;
+        kctx.fillRect(g.x, 4, g.w, g.h - 4);
+      }
+      // Redraw black keys so in-scale black keys stay crisp above dimmed whites
+      for (let m = state.lowMidi; m <= state.highMidi; m++) {
+        const g = state.keyGeom.get(m);
+        if (!g || !g.isBlack) continue;
+        if (!isPitchInScale(m)) {
+          kctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+          kctx.fillRect(g.x, 4, g.w, g.h - 4);
+        } else {
+          const col = state.userHeldNotes.has(m)
+            ? USER_KEY_COLOR
+            : (activePitchColors.get(m) ? adjustHex(activePitchColors.get(m), 0.75) : null);
+          drawBlackKey(kctx, g, col);
+        }
+      }
+    }
+
+    // Optional computer keyboard labels on virtual piano keys
+    if (state.showKeyLabels) {
+      const baseMidi = (state.computerOctave + 1) * 12;
+      const whiteNames = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'"];
+      const blackEntries = [
+        [1, 'W'], [3, 'E'], [6, 'T'], [8, 'Y'], [10, 'U'], [13, 'O'], [15, 'P']
+      ];
+      kctx.font = '700 11px Inter, system-ui, sans-serif';
+      kctx.textAlign = 'center';
+      kctx.textBaseline = 'middle';
+
+      for (let i = 0; i < WHITE_OFFSETS.length; i++) {
+        const m = baseMidi + WHITE_OFFSETS[i];
+        const g = state.keyGeom.get(m);
+        if (!g) continue;
+        const y = g.h * 0.76;
+        kctx.fillStyle = 'rgba(20, 20, 20, 0.75)';
+        kctx.fillRect(g.x + g.w / 2 - 9, y - 9, 18, 18);
+        kctx.fillStyle = '#FFFFFF';
+        kctx.fillText(whiteNames[i], g.x + g.w / 2, y + 0.5);
+      }
+      for (const [off, lbl] of blackEntries) {
+        const m = baseMidi + off;
+        const g = state.keyGeom.get(m);
+        if (!g) continue;
+        const y = g.h * 0.55;
+        kctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        kctx.fillText(lbl, g.x + g.w / 2, y);
+      }
+    }
+
+    // Keep dark-red felt strip on top
+    kctx.fillStyle = '#6E1414';
+    kctx.fillRect(0, 0, kbW, 4);
+
+    // 3. Progress bar canvas
+    drawProgressBar();
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  function drawProgressBar() {
+    const pctx = progressCanvas.getContext('2d');
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dur = Math.max(0.01, state.song.duration);
+    const frac = Math.max(0, Math.min(1, state.songTime / dur));
+    const fillW = progW * frac;
+
+    // Aero dark grey track background
+    const bgGrad = pctx.createLinearGradient(0, 0, 0, progH);
+    bgGrad.addColorStop(0, '#32363C');
+    bgGrad.addColorStop(0.48, '#23262B');
+    bgGrad.addColorStop(0.52, '#1A1D21');
+    bgGrad.addColorStop(1, '#25292E');
+    pctx.fillStyle = bgGrad;
+    pctx.fillRect(0, 0, progW, progH);
+
+    // Fine vertical tick marks across remainder
+    pctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    pctx.lineWidth = 1;
+    for (let x = 8; x < progW; x += 10) {
+      pctx.beginPath();
+      pctx.moveTo(x + 0.5, 0);
+      pctx.lineTo(x + 0.5, progH);
+      pctx.stroke();
+    }
+
+    // Aero Cyan elapsed fill
+    if (fillW > 0) {
+      const fillGrad = pctx.createLinearGradient(0, 0, 0, progH);
+      fillGrad.addColorStop(0, '#67E8F9');
+      fillGrad.addColorStop(0.46, '#22D3EE');
+      fillGrad.addColorStop(0.50, '#0891B2');
+      fillGrad.addColorStop(1, '#06B6D4');
+      pctx.fillStyle = fillGrad;
+      pctx.fillRect(0, 0, fillW, progH);
+    }
+
+    // Loop A-B lighter Aero segment
+    if (state.loopA !== null && state.loopB !== null && state.loopB > state.loopA) {
+      const ax = (state.loopA / dur) * progW;
+      const bx = (state.loopB / dur) * progW;
+      pctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+      pctx.fillRect(ax, 0, bx - ax, progH);
+    }
+
+    // Classic Aero glossy upper-half glass reflection
+    const sheenGrad = pctx.createLinearGradient(0, 0, 0, progH * 0.5);
+    sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
+    sheenGrad.addColorStop(1, 'rgba(255, 255, 255, 0.04)');
+    pctx.fillStyle = sheenGrad;
+    pctx.fillRect(0, 0, progW, progH * 0.5);
+
+    // Top 1px specular edge & bottom 1px dark rim
+    pctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    pctx.fillRect(0, 0, progW, 1);
+    pctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    pctx.fillRect(0, progH - 1, progW, 1);
+
+    // Bright playhead edge
+    if (fillW > 1 && fillW < progW) {
+      pctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      pctx.fillRect(Math.round(fillW) - 1, 0, 2, progH);
+    }
+
+    // Marker ticks (thin white ticks)
+    pctx.fillStyle = '#FFFFFF';
+    for (const mk of state.markers) {
+      const mx = Math.round((mk / dur) * progW);
+      pctx.fillRect(mx - 1, 0, 2, progH);
+    }
+
+    // Overlaid elapsed and total time
+    pctx.save();
+    pctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    pctx.shadowBlur = 2;
+    pctx.fillStyle = '#FFFFFF';
+    pctx.font = '600 12px Inter, system-ui, sans-serif';
+    pctx.textBaseline = 'middle';
+    pctx.textAlign = 'left';
+    pctx.fillText(formatTime(state.songTime), 10, progH / 2);
+    pctx.textAlign = 'right';
+    pctx.fillText(formatTime(dur), progW - 10, progH / 2);
+    pctx.restore();
+  }
+
+  // === USER NOTE INPUT (LIVE SOUND + PRACTICE CHECK) ===
+  function pressUserNote(midi, velocity = 0.85, source = 'mouse') {
+    if (midi < 0 || midi > 127) return;
+    if (state.userHeldNotes.has(midi)) return;
+    const voiceId = state.overallVoice === 'track' ? 'piano' : state.overallVoice;
+    const voice = synth.noteOn(midi, velocity, synth.ensureContext().currentTime, null, 0.9, 15, voiceId);
+    state.userHeldNotes.set(midi, { voice, source });
+    const g = state.keyGeom.get(midi);
+    if (g && stageW > 0) {
+      if (state.dropEffect === 'flame' || state.dropEffect === 'smoke' || state.dropEffect === 'wisps') {
+        shaderOverlay.trigger(midi, (g.x + g.w / 2) / stageW, g.w / stageW, USER_KEY_COLOR);
+      }
+      if (state.dropEffect === 'flame') {
+        particleSystem.emitBurst('welding', g.x + g.w / 2, g.w, stageH, USER_KEY_COLOR);
+      } else {
+        particleSystem.emitBurst(state.dropEffect, g.x + g.w / 2, g.w, stageH, USER_KEY_COLOR);
+      }
+    }
+    if (state.practiceMode && state.practiceWaiting) {
+      schedulerTick();
+    }
+  }
+
+  function releaseUserNote(midi) {
+    const entry = state.userHeldNotes.get(midi);
+    if (!entry) return;
+    state.userHeldNotes.delete(midi);
+    synth.scheduleRelease(entry.voice, synth.ensureContext().currentTime);
+  }
+
+  // Computer keyboard mapping:
+  // White keys: A S D F G H J K L ; '
+  // Black keys: W E T Y U O P
+  // Z / X shift octave down / up
+  const WHITE_KEY_CODES = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote'];
+  const WHITE_OFFSETS   = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17];
+  const BLACK_KEY_MAP = {
+    KeyW: 1,
+    KeyE: 3,
+    KeyT: 6,
+    KeyY: 8,
+    KeyU: 10,
+    KeyO: 13,
+    KeyP: 15
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat) return;
+    if (helpDialog.open) {
+      if (e.code === 'Escape') helpDialog.close();
+      return;
+    }
+    if (!state.song || playerScreen.classList.contains('hidden')) return;
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      togglePlayback();
+      return;
+    }
+    if (e.code === 'ArrowLeft') {
+      e.preventDefault();
+      seekTo(state.songTime - 2);
+      return;
+    }
+    if (e.code === 'ArrowRight') {
+      e.preventDefault();
+      seekTo(state.songTime + 2);
+      return;
+    }
+    if (e.code === 'ArrowUp') {
+      e.preventDefault();
+      setZoom(state.zoomScale + 0.1);
+      return;
+    }
+    if (e.code === 'ArrowDown') {
+      e.preventDefault();
+      setZoom(state.zoomScale - 0.1);
+      return;
+    }
+    if (e.code === 'Home') {
+      e.preventDefault();
+      seekTo(0);
+      return;
+    }
+    if (e.code === 'KeyM') {
+      toggleMetronome();
+      return;
+    }
+    if (e.code === 'F11' || (e.shiftKey && e.code === 'KeyF')) {
+      e.preventDefault();
+      toggleFullscreen();
+      return;
+    }
+    if (e.code === 'KeyZ') {
+      state.computerOctave = Math.max(1, state.computerOctave - 1);
+      return;
+    }
+    if (e.code === 'KeyX') {
+      state.computerOctave = Math.min(7, state.computerOctave + 1);
+      return;
+    }
+
+    const wIdx = WHITE_KEY_CODES.indexOf(e.code);
+    let offset = wIdx !== -1 ? WHITE_OFFSETS[wIdx] : BLACK_KEY_MAP[e.code];
+    if (offset !== undefined) {
+      const midi = (state.computerOctave + 1) * 12 + offset;
+      state.computerHeldKeys.set(e.code, midi);
+      pressUserNote(midi, 0.82, 'kbd');
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const midi = state.computerHeldKeys.get(e.code);
+    if (midi !== undefined) {
+      state.computerHeldKeys.delete(e.code);
+      releaseUserNote(midi);
+    }
+  });
+
+  // On-screen piano pointer interaction
+  const pointerNotes = new Map(); // pointerId -> midi
+
+  function hitTestPiano(clientX, clientY) {
+    const rect = keyboardCanvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    // Check black keys first since they sit above whites
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (g && g.isBlack && x >= g.x && x <= g.x + g.w && y >= 0 && y <= g.h) {
+        return m;
+      }
+    }
+    for (let m = state.lowMidi; m <= state.highMidi; m++) {
+      const g = state.keyGeom.get(m);
+      if (g && !g.isBlack && x >= g.x && x <= g.x + g.w && y >= 0 && y <= kbH) {
+        return m;
+      }
+    }
+    return null;
+  }
+
+  keyboardCanvas.addEventListener('pointerdown', (e) => {
+    keyboardCanvas.setPointerCapture(e.pointerId);
+    const midi = hitTestPiano(e.clientX, e.clientY);
+    if (midi !== null) {
+      pointerNotes.set(e.pointerId, midi);
+      pressUserNote(midi, 0.85, 'pointer');
+    }
+  });
+
+  keyboardCanvas.addEventListener('pointermove', (e) => {
+    if (!pointerNotes.has(e.pointerId)) return;
+    const midi = hitTestPiano(e.clientX, e.clientY);
+    const prev = pointerNotes.get(e.pointerId);
+    if (midi !== prev) {
+      if (prev !== null) releaseUserNote(prev);
+      if (midi !== null) {
+        pointerNotes.set(e.pointerId, midi);
+        pressUserNote(midi, 0.85, 'pointer');
+      } else {
+        pointerNotes.delete(e.pointerId);
+      }
+    }
+  });
+
+  function endPointerNote(e) {
+    const prev = pointerNotes.get(e.pointerId);
+    if (prev !== undefined) {
+      pointerNotes.delete(e.pointerId);
+      releaseUserNote(prev);
+    }
+  }
+  keyboardCanvas.addEventListener('pointerup', endPointerNote);
+  keyboardCanvas.addEventListener('pointercancel', endPointerNote);
+
+  // Web MIDI
+  async function initWebMidi() {
+    if (state.midiRequested || !navigator.requestMIDIAccess) return;
+    state.midiRequested = true;
+    try {
+      const access = await navigator.requestMIDIAccess();
+      state.midiAccess = access;
+      const attachInputs = () => {
+        for (const input of access.inputs.values()) {
+          input.onmidimessage = (msg) => {
+            const [status, d1, d2] = msg.data;
+            const type = status & 0xF0;
+            if (type === 0x90 && d2 > 0) {
+              pressUserNote(d1, d2 / 127, 'midi');
+            } else if (type === 0x80 || (type === 0x90 && d2 === 0)) {
+              releaseUserNote(d1);
+            } else if (type === 0xB0 && d1 === 64) {
+              synth.setSustain(15, d2 >= 64, synth.ensureContext().currentTime);
+            }
+          };
+        }
+      };
+      attachInputs();
+      access.onstatechange = attachInputs;
+    } catch (_) {}
+  }
+
+  // === PROGRESS BAR SEEKING & MARKER GESTURES ===
+  let progDragging = false;
+  let markerHoldTimer = null;
+  let markerHitIdx = -1;
+  let markerLongPressed = false;
+  let progDownX = 0;
+
+  function findMarkerNearX(x) {
+    if (!state.song) return -1;
+    const dur = Math.max(0.01, state.song.duration);
+    for (let i = 0; i < state.markers.length; i++) {
+      const mx = (state.markers[i] / dur) * progW;
+      if (Math.abs(x - mx) <= 7) return i;
+    }
+    return -1;
+  }
+
+  progressCanvas.addEventListener('pointerdown', (e) => {
+    if (!state.song) return;
+    progressCanvas.setPointerCapture(e.pointerId);
+    const rect = progressCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    progDownX = x;
+    markerLongPressed = false;
+    markerHitIdx = findMarkerNearX(x);
+
+    if (markerHitIdx !== -1) {
+      markerHoldTimer = setTimeout(() => {
+        markerLongPressed = true;
+        if (markerHitIdx > 0) {
+          state.loopA = state.markers[markerHitIdx - 1];
+          state.loopB = state.markers[markerHitIdx];
+        }
+      }, 450);
+    } else {
+      progDragging = true;
+      const frac = Math.max(0, Math.min(1, x / progW));
+      seekTo(frac * state.song.duration);
+    }
+  });
+
+  progressCanvas.addEventListener('pointermove', (e) => {
+    if (!state.song) return;
+    const rect = progressCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    if (markerHitIdx !== -1 && Math.abs(x - progDownX) > 6) {
+      clearTimeout(markerHoldTimer);
+      markerHitIdx = -1;
+      progDragging = true;
+    }
+    if (progDragging) {
+      const frac = Math.max(0, Math.min(1, x / progW));
+      seekTo(frac * state.song.duration);
+    }
+  });
+
+  progressCanvas.addEventListener('pointerup', () => {
+    clearTimeout(markerHoldTimer);
+    if (markerHitIdx !== -1 && !markerLongPressed) {
+      const removed = state.markers.splice(markerHitIdx, 1)[0];
+      if (state.loopA === removed || state.loopB === removed) {
+        state.loopA = null;
+        state.loopB = null;
+      }
+    }
+    markerHitIdx = -1;
+    progDragging = false;
+  });
+
+  // Falling area vertical drag & mouse wheel scrub
+  let stageDragging = false;
+  let stageLastY = 0;
+
+  notesCanvas.addEventListener('pointerdown', (e) => {
+    if (!state.song) return;
+    notesCanvas.setPointerCapture(e.pointerId);
+    stageDragging = true;
+    stageLastY = e.clientY;
+  });
+
+  notesCanvas.addEventListener('pointermove', (e) => {
+    if (!stageDragging || !state.song) return;
+    const dy = e.clientY - stageLastY;
+    stageLastY = e.clientY;
+    const windowSec = NOTE_LOOKAHEAD_BASE / state.zoomScale;
+    const pxPerSec = stageH / windowSec;
+    seekTo(state.songTime + dy / pxPerSec);
+  });
+
+  notesCanvas.addEventListener('pointerup', () => { stageDragging = false; });
+  notesCanvas.addEventListener('pointercancel', () => { stageDragging = false; });
+
+  notesCanvas.addEventListener('wheel', (e) => {
+    if (!state.song) return;
+    e.preventDefault();
+    seekTo(state.songTime + (e.deltaY > 0 ? -0.4 : 0.4));
+  }, { passive: false });
+
+  // === UI & CONTROLS ===
+  function persistCurrentPrefs() {
+    if (!state.song || !state.fileKey) return;
+    saveSongPrefs(state.fileKey, {
+      tempoScale: state.tempoScale,
+      zoomScale: state.zoomScale,
+      overallVoice: state.overallVoice,
+      releaseTime: state.releaseTime,
+      pedalMode: state.pedalMode,
+      reverbEnabled: state.reverbEnabled,
+      reverbMix: state.reverbMix,
+      reverbDecay: state.reverbDecay,
+      delayEnabled: state.delayEnabled,
+      delayTime: state.delayTime,
+      delayFeedback: state.delayFeedback,
+      delayMix: state.delayMix,
+      dropEffect: state.dropEffect,
+      showKeyLabels: state.showKeyLabels,
+      scaleRoot: state.scaleRoot,
+      scaleType: state.scaleType,
+      scaleOnly: state.scaleOnly,
+      songTime: state.songTime,
+      markers: state.markers,
+      loopA: state.loopA,
+      loopB: state.loopB,
+      tracks: state.song.tracks.map(t => ({
+        color: t.color,
+        voice: t.voice,
+        muted: t.muted,
+        visible: t.visible,
+        practice: t.practice,
+        volume: t.volume,
+        pan: t.pan
+      }))
+    });
+  }
+
+  function setTempoScale(val) {
+    const clamped = Math.max(0.25, Math.min(2.0, Math.round(val * 20) / 20));
+    if (state.playing && synth.ctx) {
+      const now = synth.ctx.currentTime;
+      state.songTime = state.anchorSongTime + (now - state.anchorAudioTime) * state.tempoScale;
+      state.anchorSongTime = state.songTime;
+      state.anchorAudioTime = now;
+    }
+    state.tempoScale = clamped;
+    updateTempoDisplay();
+    persistCurrentPrefs();
+  }
+
+  function setZoom(val) {
+    state.zoomScale = Math.max(0.4, Math.min(2.2, Math.round(val * 20) / 20));
+    const pct = Math.round(state.zoomScale * 100);
+    zoomSlider.value = String(pct);
+    syncRangeFill(zoomSlider);
+    zoomVal.textContent = `${pct}%`;
+    persistCurrentPrefs();
+  }
+
+  function toggleMetronome() {
+    state.metronome = !state.metronome;
+    btnMetro.classList.toggle('active', state.metronome);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  const DROP_EFFECTS = [
+    ['wisps', 'Wisps'],
+    ['spark', 'Spark'],
+    ['welding', 'Welding'],
+    ['electric', 'Electric'],
+    ['droplets', 'Droplets'],
+    ['flame', 'Flame'],
+    ['stars', 'Stars'],
+    ['confetti', 'Confetti'],
+    ['smoke', 'Smoke'],
+    ['ripple', 'Ripple'],
+    ['beam', 'Beam'],
+    ['none', 'None']
+  ];
+
+  const previewPS = new ParticleSystem();
+  let previewCanvas = null;
+  let previewTimer = 0;
+
+  function drawMiniPreview(ps, canvas, eff, dt, nowSec) {
+    if (!canvas) return;
+    const cw = canvas.clientWidth || 320;
+    const ch = canvas.clientHeight || 118;
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#181B20';
+    ctx.fillRect(0, 0, cw, ch);
+
+    const kbH = 26;
+    const floorY = ch - kbH;
+    const kx = cw / 2;
+    const kw = 28;
+
+    // Miniature falling 3D note
+    const nx = kx - kw / 2 + 1;
+    const nw = kw - 2;
+    const noteGrad = ctx.createLinearGradient(nx, 0, nx + nw, 0);
+    noteGrad.addColorStop(0, '#7CE9FA');
+    noteGrad.addColorStop(0.35, '#22D3EE');
+    noteGrad.addColorStop(1, '#0891B2');
+    ctx.fillStyle = noteGrad;
+    ctx.beginPath();
+    ctx.roundRect(nx, 14, nw, floorY - 14, 3);
+    ctx.fill();
+
+    // Miniature 3D keyboard
+    const numKeys = 11;
+    const wkw = cw / numKeys;
+    const centerKeyIdx = Math.floor(numKeys / 2);
+    for (let i = 0; i < numKeys; i++) {
+      const x = i * wkw;
+      const isLit = i === centerKeyIdx;
+      ctx.fillStyle = isLit ? '#22D3EE' : '#EEEDE8';
+      ctx.fillRect(x, floorY, wkw, kbH - 3);
+      ctx.fillStyle = isLit ? '#0891B2' : '#C6C2B7';
+      ctx.fillRect(x, ch - 3, wkw, 3);
+      ctx.strokeStyle = '#222';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, floorY, wkw, kbH);
+    }
+    const blackPos = [0.72, 1.72, 3.72, 4.72, 5.72, 7.72, 8.72, 10.72];
+    for (const bp of blackPos) {
+      const bx = bp * wkw;
+      if (bx > cw - 6) continue;
+      ctx.fillStyle = '#191B1F';
+      ctx.fillRect(bx, floorY, wkw * 0.58, kbH * 0.6);
+    }
+    ctx.fillStyle = '#6E1414';
+    ctx.fillRect(0, floorY, cw, 2.5);
+
+    if (eff === 'flame') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 8; i++) {
+        const fx = kx + Math.sin(nowSec * 5 + i * 1.4) * 11;
+        const fh = 34 + Math.sin(nowSec * 8 + i * 2.1) * 15;
+        const g = ctx.createRadialGradient(fx, floorY, 1, fx, floorY - fh * 0.45, fh * 0.75);
+        g.addColorStop(0, 'rgba(255,248,200,0.88)');
+        g.addColorStop(0.45, 'rgba(255,120,25,0.55)');
+        g.addColorStop(1, 'rgba(255,60,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(fx - fh, floorY - fh, fh * 2, fh);
+      }
+      ctx.restore();
+    } else if (eff === 'smoke') {
+      for (let i = 0; i < 8; i++) {
+        const p = ((nowSec * 0.6 + i / 8) % 1);
+        const sx = kx + Math.sin(nowSec * 2.1 + i * 1.9) * (7 + p * 18);
+        const sy = floorY - p * 70;
+        const rad = 8 + p * 18;
+        const a = Math.sin(p * Math.PI) * 0.34;
+        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad);
+        g.addColorStop(0, `rgba(205,215,225,${a})`);
+        g.addColorStop(1, 'rgba(205,215,225,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(sx - rad, sy - rad, rad * 2, rad * 2);
+      }
+    } else if (eff !== 'none') {
+      ps.emitSustain(eff, kx, kw, floorY, '#22D3EE', dt);
+      if (previewTimer === 0) ps.emitBurst(eff, kx, kw, floorY, '#22D3EE');
+      ps.update(dt, floorY);
+      ps.draw(ctx, floorY);
+    }
+  }
+
+  function renderCarouselPreviews(dt, nowSec) {
+    if (!previewCanvas) return;
+    const cw = previewCanvas.width || 320;
+    const ch = previewCanvas.height || 118;
+    previewTimer += dt;
+    if (previewTimer >= 0.85) {
+      previewPS.emitBurst(state.dropEffect, cw / 2, 28, ch - 26, '#22D3EE');
+      previewTimer = 0.001;
+    }
+    drawMiniPreview(previewPS, previewCanvas, state.dropEffect, dt, nowSec);
+  }
+
+  function syncRangeFill(el) {
+    const min = Number(el.min || 0);
+    const max = Number(el.max || 100);
+    const val = Number(el.value || 0);
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--pct', `${Math.max(0, Math.min(100, pct))}%`);
+  }
+
+  let activeAeroMenu = null;
+  function closeAeroMenu() {
+    if (activeAeroMenu) {
+      activeAeroMenu.remove();
+      activeAeroMenu = null;
+    }
+  }
+
+  function openAeroMenu(anchorEl, options, currentVal, onSelect) {
+    closeAeroMenu();
+    const menu = document.createElement('div');
+    menu.className = 'aero-menu';
+    for (const opt of options) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = `aero-menu-item${String(opt.value) === String(currentVal) ? ' on' : ''}`;
+      item.textContent = opt.label;
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAeroMenu();
+        onSelect(opt.value, opt.label);
+      });
+      menu.appendChild(item);
+    }
+    document.body.appendChild(menu);
+    activeAeroMenu = menu;
+
+    const r = anchorEl.getBoundingClientRect();
+    const mw = Math.max(r.width, menu.offsetWidth);
+    const mh = menu.offsetHeight;
+    menu.style.minWidth = `${r.width}px`;
+    const left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left));
+    const top = (r.bottom + 4 + mh > window.innerHeight - 8)
+      ? Math.max(8, r.top - mh - 4)
+      : r.bottom + 4;
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+  }
+
+  function createAeroDropdown({ options, value, disabled = false, ariaLabel = '', minWidth = '', onChange }) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'aero-dd-btn';
+    if (ariaLabel) btn.ariaLabel = ariaLabel;
+    if (minWidth) btn.style.minWidth = minWidth;
+    btn.disabled = disabled;
+
+    const txt = document.createElement('span');
+    txt.style.overflow = 'hidden';
+    txt.style.textOverflow = 'ellipsis';
+    txt.style.whiteSpace = 'nowrap';
+    const chev = document.createElement('span');
+    chev.style.display = 'inline-flex';
+    chev.style.opacity = '0.75';
+    chev.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    btn.append(txt, chev);
+
+    let curVal = value;
+    const syncText = () => {
+      const found = options.find(o => String(o.value) === String(curVal));
+      txt.textContent = found ? found.label : '';
+    };
+    syncText();
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (btn.disabled) return;
+      openAeroMenu(btn, options, curVal, (newVal) => {
+        curVal = newVal;
+        syncText();
+        onChange(newVal);
+      });
+    });
+
+    return {
+      el: btn,
+      setValue(v) { curVal = v; syncText(); },
+      setDisabled(d) { btn.disabled = d; }
+    };
+  }
+
+  function buildTrackPanel() {
+    closeAeroMenu();
+    trackPanel.innerHTML = '';
+    if (!state.song) return;
+
+    const kdHeader = document.createElement('div');
+    kdHeader.className = 'kd-header';
+    const effLabel = document.createElement('span');
+    effLabel.className = 'drop-effect-label';
+    effLabel.textContent = 'Key drop';
+
+    const lblBtn = document.createElement('button');
+    lblBtn.type = 'button';
+    lblBtn.className = `drop-effect-btn${state.showKeyLabels ? ' on' : ''}`;
+    lblBtn.textContent = 'Key labels';
+    lblBtn.addEventListener('click', () => {
+      state.showKeyLabels = !state.showKeyLabels;
+      lblBtn.classList.toggle('on', state.showKeyLabels);
+      persistCurrentPrefs();
+    });
+    kdHeader.append(effLabel, lblBtn);
+    trackPanel.appendChild(kdHeader);
+
+    // Clean preview switcher (no blurred side cards/buttons)
+    const carousel = document.createElement('div');
+    carousel.className = 'kd-carousel';
+
+    const centerCard = document.createElement('div');
+    centerCard.className = 'kd-card';
+    const c = document.createElement('canvas');
+    c.className = 'kd-canvas';
+    const l = document.createElement('button');
+    l.type = 'button';
+    l.className = 'kd-label';
+    l.title = 'Choose key drop effect';
+    const lTxt = document.createElement('span');
+    const lChev = document.createElement('span');
+    lChev.style.display = 'inline-flex';
+    lChev.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+    l.append(lTxt, lChev);
+    centerCard.append(c, l);
+    previewCanvas = c;
+
+    const prevNav = document.createElement('button');
+    prevNav.type = 'button';
+    prevNav.className = 'kd-nav';
+    prevNav.ariaLabel = 'Previous key drop effect';
+    prevNav.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+
+    const nextNav = document.createElement('button');
+    nextNav.type = 'button';
+    nextNav.className = 'kd-nav';
+    nextNav.ariaLabel = 'Next key drop effect';
+    nextNav.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    const syncCarouselLabels = () => {
+      const idx = Math.max(0, DROP_EFFECTS.findIndex(e => e[0] === state.dropEffect));
+      lTxt.textContent = `${DROP_EFFECTS[idx][1]} (${idx + 1}/${DROP_EFFECTS.length})`;
+      previewPS.clear();
+      previewTimer = 0;
+    };
+
+    const stepEffect = (delta) => {
+      const idx = Math.max(0, DROP_EFFECTS.findIndex(e => e[0] === state.dropEffect));
+      const next = (idx + delta + DROP_EFFECTS.length) % DROP_EFFECTS.length;
+      state.dropEffect = DROP_EFFECTS[next][0];
+      syncCarouselLabels();
+      persistCurrentPrefs();
+    };
+
+    l.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAeroMenu(
+        l,
+        DROP_EFFECTS.map(([val, name]) => ({ value: val, label: name })),
+        state.dropEffect,
+        (val) => {
+          state.dropEffect = val;
+          syncCarouselLabels();
+          persistCurrentPrefs();
+        }
+      );
+    });
+
+    prevNav.addEventListener('click', () => stepEffect(-1));
+    nextNav.addEventListener('click', () => stepEffect(1));
+
+    carousel.append(prevNav, centerCard, nextNav);
+    trackPanel.appendChild(carousel);
+    syncCarouselLabels();
+
+    // Scale row
+    const optRow = document.createElement('div');
+    optRow.className = 'drop-effect-row';
+    const scaleLabel = document.createElement('span');
+    scaleLabel.className = 'drop-effect-label';
+    scaleLabel.textContent = 'Scale';
+    const optGroup = document.createElement('div');
+    optGroup.className = 'drop-effect-group';
+
+    const onlyBtn = document.createElement('button');
+    onlyBtn.type = 'button';
+    onlyBtn.className = `drop-effect-btn${state.scaleOnly ? ' on' : ''}`;
+    onlyBtn.textContent = 'Only';
+    onlyBtn.title = 'Show only notes in selected scale';
+    onlyBtn.disabled = state.scaleRoot < 0;
+
+    const typeDD = createAeroDropdown({
+      options: Object.entries(SCALE_DEFS).map(([k, def]) => ({ value: k, label: def.label })),
+      value: state.scaleType,
+      disabled: state.scaleRoot < 0,
+      ariaLabel: 'Scale type',
+      minWidth: '112px',
+      onChange: (val) => {
+        state.scaleType = val;
+        persistCurrentPrefs();
+      }
+    });
+
+    const rootDD = createAeroDropdown({
+      options: [{ value: -1, label: 'All' }, ...NOTE_NAMES.map((n, idx) => ({ value: idx, label: n }))],
+      value: state.scaleRoot,
+      ariaLabel: 'Scale root',
+      minWidth: '58px',
+      onChange: (val) => {
+        state.scaleRoot = Number(val);
+        typeDD.setDisabled(state.scaleRoot < 0);
+        onlyBtn.disabled = state.scaleRoot < 0;
+        persistCurrentPrefs();
+      }
+    });
+
+    onlyBtn.addEventListener('click', () => {
+      state.scaleOnly = !state.scaleOnly;
+      onlyBtn.classList.toggle('on', state.scaleOnly);
+      persistCurrentPrefs();
+    });
+
+    optGroup.append(rootDD.el, typeDD.el, onlyBtn);
+    optRow.append(scaleLabel, optGroup);
+    trackPanel.appendChild(optRow);
+
+    // Overall voice row
+    const voiceRow = document.createElement('div');
+    voiceRow.className = 'drop-effect-row';
+    const voiceLabel = document.createElement('span');
+    voiceLabel.className = 'drop-effect-label';
+    voiceLabel.textContent = 'Voice';
+    const overallDD = createAeroDropdown({
+      options: [
+        { value: 'track', label: 'Per Track (Auto)' },
+        ...Object.entries(VOICE_PRESETS).map(([vid, vp]) => ({ value: vid, label: `All: ${vp.label}` }))
+      ],
+      value: state.overallVoice,
+      ariaLabel: 'Overall MIDI voice',
+      minWidth: '150px',
+      onChange: (val) => {
+        state.overallVoice = val;
+        persistCurrentPrefs();
+      }
+    });
+    voiceRow.append(voiceLabel, overallDD.el);
+    trackPanel.appendChild(voiceRow);
+
+    // Release time & Sustain pedal settings row
+    const relRow = document.createElement('div');
+    relRow.className = 'drop-effect-row';
+    const relLabel = document.createElement('span');
+    relLabel.className = 'drop-effect-label';
+    relLabel.textContent = 'Release / Pedal';
+    const relGroup = document.createElement('div');
+    relGroup.className = 'drop-effect-group';
+
+    const relSlider = document.createElement('input');
+    relSlider.type = 'range';
+    relSlider.className = 'track-vol';
+    relSlider.style.width = '76px';
+    relSlider.min = '0.04';
+    relSlider.max = '1.20';
+    relSlider.step = '0.02';
+    relSlider.value = String(state.releaseTime);
+    relSlider.ariaLabel = 'Release time';
+    syncRangeFill(relSlider);
+
+    const relVal = document.createElement('span');
+    relVal.className = 'zoom-val';
+    relVal.style.minWidth = '36px';
+    relVal.textContent = `${state.releaseTime.toFixed(2)}s`;
+    relSlider.addEventListener('input', () => {
+      syncRangeFill(relSlider);
+      state.releaseTime = Number(relSlider.value);
+      synth.releaseTime = state.releaseTime;
+      relVal.textContent = `${state.releaseTime.toFixed(2)}s`;
+      persistCurrentPrefs();
+    });
+
+    const pedalDD = createAeroDropdown({
+      options: [
+        { value: 'auto', label: 'Pedal: Auto' },
+        { value: 'hold', label: 'Pedal: Hold' },
+        { value: 'off', label: 'Pedal: Off' }
+      ],
+      value: state.pedalMode,
+      ariaLabel: 'Sustain pedal mode',
+      minWidth: '104px',
+      onChange: (val) => {
+        state.pedalMode = val;
+        synth.setPedalMode(state.pedalMode);
+        persistCurrentPrefs();
+      }
+    });
+
+    relGroup.append(relSlider, relVal, pedalDD.el);
+    relRow.append(relLabel, relGroup);
+    trackPanel.appendChild(relRow);
+
+    // Reverb row
+    const revRow = document.createElement('div');
+    revRow.className = 'drop-effect-row';
+    const revBtn = document.createElement('button');
+    revBtn.type = 'button';
+    revBtn.className = `drop-effect-btn${state.reverbEnabled ? ' on' : ''}`;
+    revBtn.textContent = 'Reverb';
+    revBtn.style.minWidth = '60px';
+
+    const revGroup = document.createElement('div');
+    revGroup.className = 'drop-effect-group';
+    revGroup.style.flex = '1';
+
+    const revMixLbl = document.createElement('span');
+    revMixLbl.className = 'track-ctrl-lbl';
+    revMixLbl.textContent = 'Mix';
+    const revMix = document.createElement('input');
+    revMix.type = 'range';
+    revMix.className = 'track-vol';
+    revMix.style.flex = '1';
+    revMix.min = '0';
+    revMix.max = '80';
+    revMix.value = String(Math.round(state.reverbMix * 100));
+    syncRangeFill(revMix);
+
+    const revSizeLbl = document.createElement('span');
+    revSizeLbl.className = 'track-ctrl-lbl';
+    revSizeLbl.textContent = 'Size';
+    const revSize = document.createElement('input');
+    revSize.type = 'range';
+    revSize.className = 'track-vol';
+    revSize.style.flex = '1';
+    revSize.min = '0.4';
+    revSize.max = '4.5';
+    revSize.step = '0.1';
+    revSize.value = String(state.reverbDecay);
+    syncRangeFill(revSize);
+
+    revBtn.addEventListener('click', () => {
+      state.reverbEnabled = !state.reverbEnabled;
+      synth.reverbEnabled = state.reverbEnabled;
+      revBtn.classList.toggle('on', state.reverbEnabled);
+      synth.updateFxParams(false);
+      persistCurrentPrefs();
+    });
+    revMix.addEventListener('input', () => {
+      syncRangeFill(revMix);
+      state.reverbMix = Number(revMix.value) / 100;
+      synth.reverbMix = state.reverbMix;
+      synth.updateFxParams(false);
+      persistCurrentPrefs();
+    });
+    revSize.addEventListener('input', () => syncRangeFill(revSize));
+    revSize.addEventListener('change', () => {
+      state.reverbDecay = Number(revSize.value);
+      synth.reverbDecay = state.reverbDecay;
+      synth.updateFxParams(true);
+      persistCurrentPrefs();
+    });
+    revGroup.append(revMixLbl, revMix, revSizeLbl, revSize);
+    revRow.append(revBtn, revGroup);
+    trackPanel.appendChild(revRow);
+
+    // Delay row
+    const delRow = document.createElement('div');
+    delRow.className = 'drop-effect-row';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = `drop-effect-btn${state.delayEnabled ? ' on' : ''}`;
+    delBtn.textContent = 'Delay';
+    delBtn.style.minWidth = '60px';
+
+    const delGroup = document.createElement('div');
+    delGroup.className = 'drop-effect-group';
+    delGroup.style.flex = '1';
+
+    const delTimeLbl = document.createElement('span');
+    delTimeLbl.className = 'track-ctrl-lbl';
+    delTimeLbl.textContent = 'Time';
+    const delTime = document.createElement('input');
+    delTime.type = 'range';
+    delTime.className = 'track-vol';
+    delTime.style.flex = '1';
+    delTime.min = '0.08';
+    delTime.max = '0.80';
+    delTime.step = '0.02';
+    delTime.value = String(state.delayTime);
+    syncRangeFill(delTime);
+
+    const delFdbkLbl = document.createElement('span');
+    delFdbkLbl.className = 'track-ctrl-lbl';
+    delFdbkLbl.textContent = 'Fb';
+    const delFdbk = document.createElement('input');
+    delFdbk.type = 'range';
+    delFdbk.className = 'track-vol';
+    delFdbk.style.flex = '1';
+    delFdbk.min = '0';
+    delFdbk.max = '75';
+    delFdbk.value = String(Math.round(state.delayFeedback * 100));
+    syncRangeFill(delFdbk);
+
+    const delMixLbl = document.createElement('span');
+    delMixLbl.className = 'track-ctrl-lbl';
+    delMixLbl.textContent = 'Mix';
+    const delMix = document.createElement('input');
+    delMix.type = 'range';
+    delMix.className = 'track-vol';
+    delMix.style.flex = '1';
+    delMix.min = '0';
+    delMix.max = '70';
+    delMix.value = String(Math.round(state.delayMix * 100));
+    syncRangeFill(delMix);
+
+    const syncDelay = () => {
+      syncRangeFill(delTime);
+      syncRangeFill(delFdbk);
+      syncRangeFill(delMix);
+      state.delayTime = Number(delTime.value);
+      state.delayFeedback = Number(delFdbk.value) / 100;
+      state.delayMix = Number(delMix.value) / 100;
+      synth.delayEnabled = state.delayEnabled;
+      synth.delayTime = state.delayTime;
+      synth.delayFeedback = state.delayFeedback;
+      synth.delayMix = state.delayMix;
+      synth.updateFxParams(false);
+      persistCurrentPrefs();
+    };
+    delBtn.addEventListener('click', () => {
+      state.delayEnabled = !state.delayEnabled;
+      delBtn.classList.toggle('on', state.delayEnabled);
+      syncDelay();
+    });
+    delTime.addEventListener('input', syncDelay);
+    delFdbk.addEventListener('input', syncDelay);
+    delMix.addEventListener('input', syncDelay);
+
+    delGroup.append(delTimeLbl, delTime, delFdbkLbl, delFdbk, delMixLbl, delMix);
+    delRow.append(delBtn, delGroup);
+    trackPanel.appendChild(delRow);
+
+    const formatPan = (p) => {
+      const v = Math.round(p * 100);
+      if (Math.abs(v) < 4) return 'C';
+      return v < 0 ? `L${Math.abs(v)}` : `R${v}`;
+    };
+
+    for (const tr of state.song.tracks) {
+      const row = document.createElement('div');
+      row.className = 'track-row';
+
+      const topLine = document.createElement('div');
+      topLine.className = 'track-top';
+
+      // Colour chip (click to cycle palette)
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'color-chip';
+      chip.style.background = tr.color;
+      chip.title = 'Cycle track colour';
+      chip.addEventListener('click', () => {
+        const idx = TRACK_PALETTE.indexOf(tr.color);
+        tr.color = TRACK_PALETTE[(idx + 1) % TRACK_PALETTE.length];
+        chip.style.background = tr.color;
+        persistCurrentPrefs();
+      });
+
+      const name = document.createElement('span');
+      name.className = 'track-name';
+      name.textContent = tr.name;
+
+      // Practice track toggle
+      const pracBtn = document.createElement('button');
+      pracBtn.type = 'button';
+      pracBtn.className = `track-btn${tr.practice ? ' on' : ''}`;
+      pracBtn.title = 'Practise this track';
+      pracBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2a8 8 0 0 1-6.5-3.3L3.7 15a2 2 0 0 1 3-2.6L8 13.5"/></svg>';
+      pracBtn.addEventListener('click', () => {
+        tr.practice = !tr.practice;
+        pracBtn.classList.toggle('on', tr.practice);
+        persistCurrentPrefs();
+      });
+
+      // Visibility toggle
+      const visBtn = document.createElement('button');
+      visBtn.type = 'button';
+      visBtn.className = `track-btn${tr.visible ? ' on' : ''}`;
+      visBtn.title = 'Toggle visibility';
+      visBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      visBtn.addEventListener('click', () => {
+        tr.visible = !tr.visible;
+        visBtn.classList.toggle('on', tr.visible);
+        persistCurrentPrefs();
+      });
+
+      // Mute toggle
+      const muteBtn = document.createElement('button');
+      muteBtn.type = 'button';
+      muteBtn.className = `track-btn${tr.muted ? ' muted' : ''}`;
+      muteBtn.title = 'Toggle mute';
+      muteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+      muteBtn.addEventListener('click', () => {
+        tr.muted = !tr.muted;
+        muteBtn.classList.toggle('muted', tr.muted);
+        persistCurrentPrefs();
+      });
+
+      topLine.append(chip, name, pracBtn, visBtn, muteBtn);
+
+      const bottomLine = document.createElement('div');
+      bottomLine.className = 'track-bottom';
+
+      // Per-track voice custom dropdown
+      const trVoiceDD = createAeroDropdown({
+        options: Object.entries(VOICE_PRESETS).map(([vid, vp]) => ({ value: vid, label: vp.label })),
+        value: tr.voice || 'piano',
+        ariaLabel: `Voice for ${tr.name}`,
+        minWidth: '116px',
+        onChange: (val) => {
+          tr.voice = val;
+          if (state.overallVoice !== 'track') {
+            state.overallVoice = 'track';
+            overallDD.setValue('track');
+          }
+          persistCurrentPrefs();
+        }
+      });
+
+      // Volume slider
+      const volWrap = document.createElement('div');
+      volWrap.className = 'track-ctrl';
+      const volLbl = document.createElement('span');
+      volLbl.className = 'track-ctrl-lbl';
+      volLbl.textContent = 'Vol';
+      const vol = document.createElement('input');
+      vol.type = 'range';
+      vol.className = 'track-vol';
+      vol.min = '0';
+      vol.max = '100';
+      vol.value = String(Math.round(tr.volume * 100));
+      vol.ariaLabel = `Volume for ${tr.name}`;
+      syncRangeFill(vol);
+      vol.addEventListener('input', () => {
+        syncRangeFill(vol);
+        tr.volume = Number(vol.value) / 100;
+        persistCurrentPrefs();
+      });
+      volWrap.append(volLbl, vol);
+
+      // Pan slider (double-click to center)
+      const panWrap = document.createElement('div');
+      panWrap.className = 'track-ctrl';
+      const panLbl = document.createElement('span');
+      panLbl.className = 'track-ctrl-lbl';
+      panLbl.textContent = formatPan(tr.pan || 0);
+      const panSlider = document.createElement('input');
+      panSlider.type = 'range';
+      panSlider.className = 'track-vol';
+      panSlider.min = '-100';
+      panSlider.max = '100';
+      panSlider.step = '5';
+      panSlider.value = String(Math.round((tr.pan || 0) * 100));
+      panSlider.ariaLabel = `Stereo pan for ${tr.name}`;
+      panSlider.title = 'Stereo pan (double-click to center)';
+      syncRangeFill(panSlider);
+      panSlider.addEventListener('input', () => {
+        syncRangeFill(panSlider);
+        tr.pan = Number(panSlider.value) / 100;
+        panLbl.textContent = formatPan(tr.pan);
+        persistCurrentPrefs();
+      });
+      panSlider.addEventListener('dblclick', () => {
+        tr.pan = 0;
+        panSlider.value = '0';
+        syncRangeFill(panSlider);
+        panLbl.textContent = 'C';
+        persistCurrentPrefs();
+      });
+      panWrap.append(panLbl, panSlider);
+
+      bottomLine.append(trVoiceDD.el, volWrap, panWrap);
+      row.append(topLine, bottomLine);
+      trackPanel.appendChild(row);
+    }
+  }
+
+  function positionPanelNearButton(panel, btn) {
+    const r = btn.getBoundingClientRect();
+    panel.style.top = `${r.bottom + 6}px`;
+    const pw = panel.offsetWidth || 200;
+    const left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.right - pw));
+    panel.style.left = `${left}px`;
+  }
+
+  function closeFloatingPanels() {
+    closeAeroMenu();
+    zoomPanel.classList.add('hidden');
+    trackPanel.classList.add('hidden');
+    btnZoom.classList.remove('active');
+    btnTracks.classList.remove('active');
+  }
+
+  btnBack.addEventListener('click', () => {
+    pausePlayback();
+    closeFloatingPanels();
+    state.song = null;
+    playerScreen.classList.add('hidden');
+    startScreen.classList.remove('hidden');
+    refreshRecentList();
+  });
+
+  btnHelp.addEventListener('click', () => {
+    closeFloatingPanels();
+    helpDialog.showModal();
+  });
+
+  helpClose.addEventListener('click', () => helpDialog.close());
+
+  // Fallback light-dismiss for browsers without <dialog closedby="any">
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    helpDialog.addEventListener('click', (event) => {
+      if (event.target !== helpDialog) return;
+      const rect = helpDialog.getBoundingClientRect();
+      const inside = rect.top <= event.clientY && event.clientY <= rect.bottom &&
+                     rect.left <= event.clientX && event.clientX <= rect.right;
+      if (!inside) helpDialog.close();
+    });
+  }
+
+  btnPlay.addEventListener('click', togglePlayback);
+  btnPrev.addEventListener('click', () => {
+    if (!state.song) return;
+    let target = 0;
+    for (let i = state.markers.length - 1; i >= 0; i--) {
+      if (state.markers[i] < state.songTime - 0.5) {
+        target = state.markers[i];
+        break;
+      }
+    }
+    seekTo(target);
+  });
+  btnNext.addEventListener('click', () => {
+    if (!state.song) return;
+    for (let i = 0; i < state.markers.length; i++) {
+      if (state.markers[i] > state.songTime + 0.1) {
+        seekTo(state.markers[i]);
+        return;
+      }
+    }
+  });
+  btnTempoDown.addEventListener('click', () => setTempoScale(state.tempoScale - 0.05));
+  btnTempoUp.addEventListener('click', () => setTempoScale(state.tempoScale + 0.05));
+  btnMetro.addEventListener('click', toggleMetronome);
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+
+  btnZoom.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = !zoomPanel.classList.contains('hidden');
+    closeFloatingPanels();
+    if (!wasOpen) {
+      zoomPanel.classList.remove('hidden');
+      btnZoom.classList.add('active');
+      positionPanelNearButton(zoomPanel, btnZoom);
+    }
+  });
+
+  zoomSlider.addEventListener('input', () => {
+    setZoom(Number(zoomSlider.value) / 100);
+  });
+
+  btnTracks.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const wasOpen = !trackPanel.classList.contains('hidden');
+    closeFloatingPanels();
+    if (!wasOpen) {
+      buildTrackPanel();
+      trackPanel.classList.remove('hidden');
+      btnTracks.classList.add('active');
+      positionPanelNearButton(trackPanel, btnTracks);
+    }
+  });
+
+  btnMarker.addEventListener('click', () => {
+    if (!state.song) return;
+    const t = state.songTime;
+    if (!state.markers.some(m => Math.abs(m - t) < 0.15)) {
+      state.markers.push(t);
+      state.markers.sort((a, b) => a - b);
+    }
+  });
+
+  btnPractice.addEventListener('click', () => {
+    state.practiceMode = !state.practiceMode;
+    btnPractice.classList.toggle('active', state.practiceMode);
+    if (state.practiceMode) {
+      initWebMidi();
+      resetSchedIndices(state.songTime);
+    } else {
+      state.practiceWaiting = false;
+    }
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (activeAeroMenu && activeAeroMenu.contains(e.target)) return;
+    closeAeroMenu();
+    if (!zoomPanel.classList.contains('hidden') && !zoomPanel.contains(e.target) && e.target !== btnZoom) {
+      zoomPanel.classList.add('hidden');
+      btnZoom.classList.remove('active');
+    }
+    if (!trackPanel.classList.contains('hidden') && !trackPanel.contains(e.target) && e.target !== btnTracks) {
+      trackPanel.classList.add('hidden');
+      btnTracks.classList.remove('active');
+    }
+  });
+
+  // === FILE LOADING & START SCREEN ===
+  function openSongFromBytes(name, bytes, isDemo = false) {
+    startError.textContent = '';
+    try {
+      const song = parseMidi(bytes);
+      state.song = song;
+      state.fileKey = `${name}:${bytes.byteLength}`;
+      state.markers = [];
+      state.loopA = null;
+      state.loopB = null;
+      state.tempoScale = 1.0;
+      state.zoomScale = 1.0;
+
+      let resumeTime = 0;
+      const prefs = loadSongPrefs(state.fileKey);
+      if (prefs) {
+        if (typeof prefs.tempoScale === 'number') state.tempoScale = prefs.tempoScale;
+        if (typeof prefs.zoomScale === 'number') state.zoomScale = prefs.zoomScale;
+        if (typeof prefs.overallVoice === 'string') state.overallVoice = prefs.overallVoice;
+        if (typeof prefs.releaseTime === 'number') {
+          state.releaseTime = Math.max(0.04, Math.min(1.2, prefs.releaseTime));
+          synth.releaseTime = state.releaseTime;
+        }
+        if (typeof prefs.pedalMode === 'string') {
+          state.pedalMode = prefs.pedalMode;
+          synth.setPedalMode(state.pedalMode);
+        }
+        if (typeof prefs.reverbEnabled === 'boolean') state.reverbEnabled = prefs.reverbEnabled;
+        if (typeof prefs.reverbMix === 'number') state.reverbMix = prefs.reverbMix;
+        if (typeof prefs.reverbDecay === 'number') state.reverbDecay = prefs.reverbDecay;
+        if (typeof prefs.delayEnabled === 'boolean') state.delayEnabled = prefs.delayEnabled;
+        if (typeof prefs.delayTime === 'number') state.delayTime = prefs.delayTime;
+        if (typeof prefs.delayFeedback === 'number') state.delayFeedback = prefs.delayFeedback;
+        if (typeof prefs.delayMix === 'number') state.delayMix = prefs.delayMix;
+        synth.reverbEnabled = state.reverbEnabled;
+        synth.reverbMix = state.reverbMix;
+        synth.reverbDecay = state.reverbDecay;
+        synth.delayEnabled = state.delayEnabled;
+        synth.delayTime = state.delayTime;
+        synth.delayFeedback = state.delayFeedback;
+        synth.delayMix = state.delayMix;
+        synth.updateFxParams(true);
+        if (typeof prefs.dropEffect === 'string') state.dropEffect = prefs.dropEffect;
+        if (typeof prefs.showKeyLabels === 'boolean') state.showKeyLabels = prefs.showKeyLabels;
+        if (typeof prefs.scaleRoot === 'number') state.scaleRoot = prefs.scaleRoot;
+        if (typeof prefs.scaleType === 'string') state.scaleType = prefs.scaleType;
+        if (typeof prefs.scaleOnly === 'boolean') state.scaleOnly = prefs.scaleOnly;
+        if (typeof prefs.songTime === 'number' && prefs.songTime >= 0 && prefs.songTime < song.duration) {
+          resumeTime = prefs.songTime;
+        }
+        if (Array.isArray(prefs.markers)) {
+          state.markers = prefs.markers.filter(m => typeof m === 'number' && m >= 0 && m <= song.duration);
+        }
+        if (typeof prefs.loopA === 'number' && typeof prefs.loopB === 'number') {
+          state.loopA = prefs.loopA;
+          state.loopB = prefs.loopB;
+        }
+        if (Array.isArray(prefs.tracks)) {
+          prefs.tracks.forEach((pt, idx) => {
+            if (song.tracks[idx]) {
+              if (pt.color) song.tracks[idx].color = pt.color;
+              if (pt.voice && VOICE_PRESETS[pt.voice]) song.tracks[idx].voice = pt.voice;
+              if (typeof pt.muted === 'boolean') song.tracks[idx].muted = pt.muted;
+              if (typeof pt.visible === 'boolean') song.tracks[idx].visible = pt.visible;
+              if (typeof pt.practice === 'boolean') song.tracks[idx].practice = pt.practice;
+              if (typeof pt.volume === 'number') song.tracks[idx].volume = pt.volume;
+              if (typeof pt.pan === 'number') song.tracks[idx].pan = pt.pan;
+            }
+          });
+        }
+      }
+
+      if (!isDemo) {
+        saveRecentFile(name, bytes);
+      }
+
+      computeKeyboardRange(song);
+      startScreen.classList.add('hidden');
+      playerScreen.classList.remove('hidden');
+      renderStaticLayers();
+      setZoom(state.zoomScale);
+      seekTo(resumeTime, false);
+    } catch (err) {
+      startError.textContent = err && err.message ? err.message : 'Unable to parse MIDI file.';
+    }
+  }
+
+  async function refreshRecentList() {
+    const items = await loadRecentFiles();
+    recentList.innerHTML = '';
+    if (items.length === 0) {
+      recentSection.classList.add('hidden');
+      return;
+    }
+    recentSection.classList.remove('hidden');
+    for (const item of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-item';
+      btn.textContent = item.name;
+      btn.addEventListener('click', () => {
+        openSongFromBytes(item.name, new Uint8Array(item.bytes));
+      });
+      recentList.appendChild(btn);
+    }
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      openSongFromBytes(file.name, new Uint8Array(reader.result));
+    };
+    reader.onerror = () => {
+      startError.textContent = 'Failed to read the selected file.';
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files[0]) {
+      handleFile(fileInput.files[0]);
+      fileInput.value = '';
+    }
+  });
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-over');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  demoBtn.addEventListener('click', () => {
+    const bytes = buildBwv846MidiBytes();
+    openSongFromBytes('Bach - Prelude in C major (BWV 846).mid', bytes, true);
+  });
+
+  window.addEventListener('resize', () => {
+    if (state.song && !playerScreen.classList.contains('hidden')) {
+      renderStaticLayers();
+    }
+  });
+
+  setInterval(() => {
+    if (state.song && state.playing) persistCurrentPrefs();
+  }, 2000);
+  window.addEventListener('beforeunload', persistCurrentPrefs);
+
+  refreshRecentList();
+  requestAnimationFrame(renderFrame);
+})();
+</script>
+</body>
+</html>
