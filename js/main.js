@@ -1,5 +1,22 @@
 'use strict';
 
+let titleFadeTimer = null;
+let titleHideTimer = null;
+
+function showSongTitleBanner(name) {
+  clearTimeout(titleFadeTimer);
+  clearTimeout(titleHideTimer);
+  songTitleOverlay.textContent = cleanMidiTitle(name);
+  songTitleOverlay.classList.remove('hidden', 'fade-out');
+  void songTitleOverlay.offsetWidth;
+  titleFadeTimer = setTimeout(() => {
+    songTitleOverlay.classList.add('fade-out');
+    titleHideTimer = setTimeout(() => {
+      songTitleOverlay.classList.add('hidden');
+    }, 850);
+  }, 2000);
+}
+
 // === FILE LOADING & START SCREEN ===
 function openSongFromBytes(name, bytes, isDemo = false) {
   startError.textContent = '';
@@ -87,6 +104,7 @@ function openSongFromBytes(name, bytes, isDemo = false) {
     renderStaticLayers();
     setZoom(state.zoomScale);
     seekTo(resumeTime, false);
+    showSongTitleBanner(name);
   } catch (err) {
     startError.textContent = err && err.message ? err.message : 'Unable to parse MIDI file.';
   }

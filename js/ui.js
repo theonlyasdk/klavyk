@@ -1036,6 +1036,7 @@ btnBack.addEventListener('click', () => {
   pausePlayback();
   closeFloatingPanels();
   clearLastOpened();
+  songTitleOverlay.classList.add('hidden');
   state.song = null;
   playerScreen.classList.add('hidden');
   startScreen.classList.remove('hidden');

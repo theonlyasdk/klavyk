@@ -95,6 +95,7 @@ const progressCanvas = document.getElementById('progress-canvas');
 const stageWrap = document.getElementById('stage-wrap');
 const notesCanvas = document.getElementById('notes-canvas');
 const fxCanvas = document.getElementById('fx-canvas');
+const songTitleOverlay = document.getElementById('song-title-overlay');
 const keyboardWrap = document.getElementById('keyboard-wrap');
 const keyboardCanvas = document.getElementById('keyboard-canvas');
 
