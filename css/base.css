@@ -1,0 +1,58 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root {
+  --blue-bar: #06B6D4;
+  --blue-edge: #22D3EE;
+  --blue-btn: #2A3036;
+  --blue-btn-hover: #353C44;
+  --blue-active: #0891B2;
+  --green-prog: #06B6D4;
+  --prog-bg: #26292E;
+  --fall-bg: #2B2E33;
+  --panel-bg: #22252A;
+  --panel-border: #3B4048;
+  --text-main: #F2F4F7;
+  --text-muted: #9AA3AE;
+}
+
+html, body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--fall-bg);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, [role="button"], .drop-zone {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+svg {
+  shape-rendering: geometricPrecision;
+}
+
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
